@@ -25,7 +25,107 @@ graph LR
 
 ---
 
-## 2. Análisis de Competencia y Matriz de Diferenciación (Enfoque Perú)
+## 2. Lista Detallada de Componentes y Pantallas de la Página Web
+
+A continuación se detalla exactamente cada sección, pantalla y funcionalidad que tendrá la plataforma para ambos tipos de usuario.
+
+### A. Vista Pública y Landing Page (Para todos los visitantes)
+- [ ] **Navegación / Header:**
+  - Logo animado con estilo neón gaming.
+  - Selector de Juegos (Valorant, LoL, Dota 2, CS2, Fortnite).
+  - Buscador inteligente (por nombre de coach, campeón/agente o rango).
+  - Badge de Pagos Perú (**Yape / Plin en Soles PEN**).
+  - Botón "Postular como Coach" + Botón "Iniciar Sesión / Registro".
+- [ ] **Hero Section (Portada Principal):**
+  - Título principal enfocado en subir de rango con coaches peruanos/LATAM.
+  - Botón de Llamado a la Acción (CTA): "Buscar mi Coach" y "Ver Coaches Disponibles".
+  - Banner de confianza: Garantía de pago seguro + Logos de métodos de pago peruanos.
+- [ ] **Catálogo de Juegos Destacados:**
+  - Tarjetas interactivas por videojuego con contador de coaches activos.
+- [ ] **Buscador y Catálogo Principal de Coaches:**
+  - **Filtros Avanzados:**
+    - Por Videojuego (*Valorant, League of Legends, Dota 2, CS2*).
+    - Por Servidor / Región (*LAN, LAS, Brasil, NA*).
+    - Por Rango del Coach (*Radiant, Challenger, Inmortal, Divine*).
+    - Por Modalidad (*VOD Review / Análisis de partida grabada, Live Coaching 1v1, Duo Queue Educativo*).
+    - Por Rango de Precio en Soles (ej. S/. 15 - S/. 80 / hora).
+    - Por Calificación de estrellas (4.5+ estrellas).
+  - **Tarjeta del Coach (Grid de resultados):**
+    - Foto / Avatar + Insignia de Rango Verificado.
+    - Nickname + Bandera de Perú / País.
+    - Especialidades (ej. *"Main Duelista / Jett & Reyna"*).
+    - Tarifa por hora en Soles (S/.) + Íconos de Yape/Plin aceptados.
+    - Promedio de estrellas y número de alumnos atendidos.
+    - Botones "Ver Perfil" y "Reservar Cita".
+- [ ] **Sección "¿Cómo Funciona?" (3 Pasos Simples):**
+  - 1. Selecciona tu coach e ingresa tus datos de juego.
+  - 2. Agenda fecha/hora y paga rápido con Yape, Plin o tarjeta.
+  - 3. Únete a la llamada de Discord/Meet con tu coach y aprende.
+- [ ] **Sección de Testimonios y Casos de Éxito:**
+  - Tarjetas de Gamers reales mostrando su subida de rango (capturas antes/después).
+- [ ] **Footer / Pie de página:**
+  - Enlaces legales (Términos de Servicio, Política de Privacidad, Libro de Reclamaciones Perú).
+  - Redes sociales y enlace directo a la comunidad de Discord.
+
+---
+
+### B. Perfil Público del Coach (Detalle de Contratación)
+- [ ] **Encabezado del Perfil:**
+  - Banner personalizado, foto, nick, rango actual e insignia de Verificado.
+  - Botón fijo de "Reservar Sesión".
+- [ ] **Biografía y Trayectoria:**
+  - Experiencia competitiva, logros en torneos peruanos/LATAM.
+  - Vídeo corto de presentación (embed de YouTube/Twitch).
+  - Idioma y Servidores donde juega.
+- [ ] **Paquetes y Servicios Ofrecidos (Precios en Soles):**
+  - **Opción 1:** VOD Review (Revisión de 1 partida grabada).
+  - **Opción 2:** Live Coaching 1v1 (Coaching en vivo por Discord durante partida).
+  - **Opción 3:** Pack Entrenamiento Intensivo (3 a 5 sesiones con plan de mejora).
+- [ ] **Calendario Interactivo de Agenda:**
+  - Selector de días y bloques de horas disponibles en tiempo real.
+- [ ] **Sección de Reseñas de Estudiantes:**
+  - Comentarios, estrellas y respuesta pública del coach.
+
+---
+
+### C. Flujo de Reserva y Checkout Local (Pagos en Perú)
+- [ ] **Paso 1 - Detalles del Pedido:**
+  - Selección de fecha/hora + Ingreso de Riot ID / Steam ID / Discord del Gamer + Link de VOD (opcional).
+- [ ] **Paso 2 - Pasarela de Pago:**
+  - **Opción Yape / Plin:** Generación de Código QR o Número registrado + subida/validación de comprobante.
+  - **Opción Tarjeta:** Pago en Soles con Débito/Crédito vía Culqi o MercadoPago.
+- [ ] **Paso 3 - Confirmación de Reserva:**
+  - Pantalla con resumen de la cita + Enlace de invitación al canal de Discord de la sesión + Notificación a WhatsApp/Correo.
+
+---
+
+### D. Panel de Control del Gamer (Estudiante)
+- [ ] Mis Sesiones (Próximas, Completadas, Historial).
+- [ ] Botón de acceso directo a la sala de Discord el día de la cita.
+- [ ] Formulario para calificar y dejar reseña al coach.
+- [ ] Historial de comprobantes de pago.
+
+---
+
+### E. Panel de Control del Coach (Mentor)
+- [ ] **Gestión de Disponibilidad:** Calendario para activar o bloquear días y horas libres.
+- [ ] **Gestión de Citas:** Lista de sesiones pendientes con datos del alumno y Discord.
+- [ ] **Billetera y Retiros:**
+  - Balance acumulado en Soles (S/.).
+  - Botón "Solicitar Retiro" a Yape, Plin o cuenta bancaria peruana (BCP, BBVA, Interbank).
+- [ ] **Edición de Perfil:** Subida de prueba de rango para verificación, modificación de precios y redes sociales.
+
+---
+
+### F. Panel de Administración (Operado por ti)
+- [ ] Verificación manual/automática de pruebas de rango de nuevos coaches.
+- [ ] Validación de pagos Yape/Plin.
+- [ ] Centro de resolución de disputas (si un coach o alumno no asistió).
+- [ ] Métricas de ingresos por comisiones.
+
+---
+
+## 3. Análisis de Competencia y Matriz de Diferenciación (Enfoque Perú)
 
 Para destacar frente a los actores actuales del mercado, analizamos sus fortalezas y debilidades y cómo nuestra plataforma marcará la diferencia:
 
