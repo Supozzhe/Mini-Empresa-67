@@ -25,7 +25,25 @@ graph LR
 
 ---
 
-## 2. Hoja de Ruta del Proyecto (Desarrollo por Fases)
+## 2. Análisis de Competencia y Matriz de Diferenciación (Enfoque Perú)
+
+Para destacar frente a los actores actuales del mercado, analizamos sus fortalezas y debilidades y cómo nuestra plataforma marcará la diferencia:
+
+| Competidor | Modelo / Tipo | Puntos Débiles / Fricción | Nuestra Ventaja Diferenciadora (Perú First) |
+| :--- | :--- | :--- | :--- |
+| **Bettergamer** | Marketplace Global de Coaching | Precios altos en USD, requiere tarjetas internacionales, sin enfoque en servidores LATAM. | **Pagos Locales en Soles (PEN)** vía **Yape, Plin** y Culqi. Precios competitivos y selección por servidores localizados (LAN/LAS/NA/BR). |
+| **Fiverr** | Marketplace Generalista de Servicios | Genérico, sin herramientas gaming (VOD review, verificación de rango, horarios por servidor). | **Especialización 100% Gamer**: Integración de perfiles con rango verificado, revisión de partidas y agenda optimizada para partidas. |
+| **BuyBoosting / G3mpire** | Servicios de Elo-Boosting (Subida de cuentas) | **Riesgo de baneo** por violar términos de Riot/Valve (account sharing), genera mala reputación. | **100% Coaching Ético y Legal**: Formación real 1 a 1, VOD reviews y Duo-Queue pedagógico (aprender jugando juntos sin arriesgar la cuenta). |
+
+> [!IMPORTANT]
+> **Propuesta de Valor Clave para Perú:**
+> 1. **Cero Fricción Financiera:** Integración nativa de **Yape y Plin**, eliminando la necesidad de tarjetas de crédito o PayPal para jóvenes peruanos.
+> 2. **Comunidad e Identidad Local:** Coaches de alto rango reconocidos en la escena peruana/LATAM (Radiant en Valorant, Challenger en LoL, Inmortal en Dota 2 / CS2).
+> 3. **Transparencia y Seguridad:** Garantía de pago retenido hasta completar la sesión de coaching.
+
+---
+
+## 3. Hoja de Ruta del Proyecto (Desarrollo por Fases)
 
 Para minimizar el riesgo inicial y lanzar al mercado rápido, el desarrollo se divide en **4 fases progresivas**:
 
@@ -40,18 +58,18 @@ timeline
 
 ---
 
-## 3. Arquitectura y Stack Tecnológico Sugerido
+## 4. Arquitectura y Stack Tecnológico Sugerido
 
 Se recomienda una pila tecnológica moderna, ágil y optimizada para posicionamiento en motores de búsqueda (SEO) y rendimiento visual:
 
-- **Frontend:** **Next.js (React)** — Carga ultrarrápida y SEO optimizado para atraer jugadores buscando términos como *"coach de Valorant"*.
+- **Frontend:** **Next.js (React)** — Carga ultrarrápida y SEO optimizado para atraer jugadores buscando términos como *"coach de Valorant Perú"*.
 - **Diseño & Estilos:** **Vanilla CSS** con variables y estética *Dark Mode / Neón Gaming* (estilo Discord o Twitch).
 - **Base de Datos & Backend:** **Supabase (PostgreSQL)** — Autenticación, base de datos relacional robusta y almacenamiento de capturas de pantalla/avatares.
-- **Pasarela de Pagos:** **Stripe / Stripe Connect** — Maneja el cobro al cliente y la distribución de pagos al coach cobrando una comisión de plataforma.
+- **Pasarela de Pagos Locales & Globales:** **Yape / Plin / Culqi / MercadoPago** (para Perú en Soles PEN) y **Stripe / PayPal** (para expansión internacional en USD).
 
 ---
 
-## 4. Guía de Organización Paso a Paso (Desde 0)
+## 5. Guía de Organización Paso a Paso (Desde 0)
 
 ### Paso 1: Enfoque Inicial de Mercado (Nicho)
 No intentes abarcar todos los juegos al inicio. Elige **2 o 3 videojuegos competitivos clave** con alta comunidad activa:
@@ -74,7 +92,7 @@ Antes de promocionar a los jugadores, necesitas oferta de calidad:
 
 ---
 
-## 5. Próximas Acciones Recomendadas
+## 6. Próximas Acciones Recomendadas
 
 > [!TIP]
 > **¿Por dónde empezamos hoy?**
