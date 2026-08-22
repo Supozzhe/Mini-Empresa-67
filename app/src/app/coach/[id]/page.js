@@ -191,6 +191,8 @@ export default function CoachProfilePage() {
               </div>
               <div className={styles.statsRow}>
                 <div className={styles.statPill}>⭐ {coach.rating} ({coach.totalReviews} reseñas)</div>
+                <div className={styles.statPill}>🗣️ <strong>Idiomas:</strong> {coach.languages.join(", ")}</div>
+                <div className={styles.statPill}>🌐 <strong>Servidores:</strong> {coach.servers.join(", ")}</div>
               </div>
               {/* Social Icons */}
               <div className={styles.socialsRow}>
@@ -213,11 +215,6 @@ export default function CoachProfilePage() {
               <a href="#paquetes" className="btn btn-primary">🎮 Reservar Sesión</a>
               <div className={styles.priceFrom}>
                 Desde <strong>S/. {Math.min(...coach.packages.map(p => p.price))}</strong> / sesión
-              </div>
-              {/* Idiomas y Servidores movidos aquí */}
-              <div className={styles.headerLangServer}>
-                <div>🗣️ <strong>Idiomas:</strong> {coach.languages.join(", ")}</div>
-                <div>🌐 <strong>Servidores:</strong> {coach.servers.join(", ")}</div>
               </div>
             </div>
           </div>
@@ -369,6 +366,8 @@ export default function CoachProfilePage() {
                       <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
                       <option value="4">⭐⭐⭐⭐ (4/5)</option>
                       <option value="3">⭐⭐⭐ (3/5)</option>
+                      <option value="2">⭐⭐ (2/5)</option>
+                      <option value="1">⭐ (1/5)</option>
                     </select>
                   </div>
                   <textarea
