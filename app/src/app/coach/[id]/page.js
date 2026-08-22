@@ -280,7 +280,7 @@ export default function CoachProfilePage() {
                     <span className={styles.priceAmount}>S/. {pkg.price}</span>
                   </div>
                   <a
-                    href="/checkout"
+                    href={`/checkout?service=${pkg.id}`}
                     className={`btn ${pkg.popular ? "btn-primary" : "btn-secondary"}`}
                     style={{ width: "100%", textAlign: "center" }}
                   >
@@ -292,45 +292,6 @@ export default function CoachProfilePage() {
           </div>
         </section>
 
-        {/* ═══ CALENDARIO INTERACTIVO ═══ */}
-        <section className={`section ${styles.calendarSection}`} id="calendario">
-          <div className="container">
-            <h2 className="section-title">
-              Agenda tu <span className="gradient-text">sesión</span>
-            </h2>
-            <p className="section-subtitle">Selecciona un día y horario disponible (hora de Lima, GMT-5).</p>
-            <div className={styles.calendarCard}>
-              <div className={styles.dayTabs}>
-                {Object.keys(coach.availability).map((day) => (
-                  <button
-                    key={day}
-                    className={`${styles.dayTab} ${selectedDay === day ? styles.activeDay : ""}`}
-                    onClick={() => { setSelectedDay(day); setSelectedTime(null); }}
-                  >
-                    {day}
-                  </button>
-                ))}
-              </div>
-              <div className={styles.timeSlots}>
-                {coach.availability[selectedDay].map((time) => (
-                  <button
-                    key={time}
-                    className={`${styles.timeSlot} ${selectedTime === time ? styles.activeTime : ""}`}
-                    onClick={() => setSelectedTime(time)}
-                  >
-                    {time}
-                  </button>
-                ))}
-              </div>
-              {selectedTime && (
-                <div className={styles.selectionSummary}>
-                  <p>📅 <strong>{selectedDay}</strong> a las <strong>{selectedTime}</strong> (hora Lima)</p>
-                  <a href="/checkout" className="btn btn-primary">Confirmar y Pagar →</a>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
 
         {/* ═══ RESEÑAS DE ESTUDIANTES ═══ */}
         <section className={`section ${styles.reviewsSection}`} id="resenas">

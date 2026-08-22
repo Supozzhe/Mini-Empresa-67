@@ -89,8 +89,11 @@ A continuación se detalla exactamente cada sección, pantalla y funcionalidad q
 ---
 
 ### C. Flujo de Reserva y Checkout Local (Pagos en Perú)
-- [ ] **Paso 1 - Detalles del Pedido:**
-  - Selección de fecha/hora + Ingreso de Riot ID / Steam ID del Gamer + Link de VOD (opcional) + Correo electrónico para notificaciones.
+- [x] **Paso 1 - Detalles del Pedido:**
+  - Selector de modalidad de servicio: **VOD Review (S/. 20)** vs **Live Coaching 1v1 (S/. 35)**.
+  - **Regla VOD Review:** Enlace a partida grabada es **OBLIGATORIO** y no requiere agendar horario (entrega asíncrona en 24-48 hrs).
+  - **Regla Live Coaching 1v1:** Calendario de agenda de fecha/hora obligatorio (hora de Lima, GMT-5) y enlace a VOD opcional.
+  - Ingreso de Riot ID / Steam ID del Gamer + Correo electrónico obligatorios.
 - [ ] **Paso 2 - Pasarela de Pago:**
   - **Opción Yape / Plin:** Generación de Código QR o Número registrado + subida/validación de comprobante de pago en Soles (PEN).
   - **Opción Tarjeta:** Pago en Soles con Débito/Crédito vía Culqi o MercadoPago.
