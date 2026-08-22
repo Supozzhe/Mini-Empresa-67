@@ -64,6 +64,18 @@ function CheckoutContent() {
   const totalPrice = isVod ? 20 : 35;
   const serviceTitle = isVod ? "VOD Review (Análisis Asíncrono)" : "Live Coaching 1v1 (1 hora en vivo)";
 
+  // Helper to validate YouTube URL
+  const isYouTubeUrl = (url) => {
+    if (!url) return false;
+    const trimmed = url.trim().toLowerCase();
+    return (
+      trimmed.includes("youtube.com/watch") ||
+      trimmed.includes("youtu.be/") ||
+      trimmed.includes("youtube.com/shorts/") ||
+      trimmed.includes("youtube.com/live/")
+    );
+  };
+
   // Validation before going to Step 2
   const handleProceedToPayment = () => {
     setStep1Error("");
@@ -78,10 +90,16 @@ function CheckoutContent() {
       return;
     }
 
-    // VOD specific validation
-    if (isVod && !vodLink.trim()) {
-      setStep1Error("⚠️ Para la modalidad VOD Review es OBLIGATORIO ingresar el enlace a tu partida grabada (YouTube, Twitch, Drive, etc.).");
-      return;
+    // VOD specific validation (Strictly YouTube only)
+    if (isVod) {
+      if (!vodLink.trim()) {
+        setStep1Error("⚠️ Para la modalidad VOD Review es OBLIGATORIO ingresar el enlace a tu partida grabada de YouTube.");
+        return;
+      }
+      if (!isYouTubeUrl(vodLink)) {
+        setStep1Error("⚠️ El enlace debe ser ÚNICAMENTE un video de YouTube (ej. https://www.youtube.com/watch?v=... o https://youtu.be/...). No se aceptan otras plataformas.");
+        return;
+      }
     }
 
     // Live Coaching specific validation
@@ -229,24 +247,24 @@ function CheckoutContent() {
               </span>
             </div>
 
-            {/* Conditional VOD Field */}
-            <div className={styles.formGroup}>
-              <label className={styles.label}>
-                Enlace a VOD / Partida Grabada {isVod ? <strong style={{ color: "#EF4444" }}>* (OBLIGATORIO)</strong> : "(Opcional)"}
-              </label>
-              <input
-                type="text"
-                value={vodLink}
-                onChange={(e) => setVodLink(e.target.value)}
-                placeholder={isVod ? "https://youtube.com/watch?v=... (Obligatorio para VOD Review)" : "https://youtube.com/watch?v=... (Opcional)"}
-                className={`${styles.input} ${isVod && !vodLink ? styles.requiredHighlight : ""}`}
-              />
-              {isVod && (
+            {/* Conditional VOD Field (ONLY FOR VOD REVIEW) */}
+            {isVod && (
+              <div className={styles.formGroup}>
+                <label className={styles.label}>
+                  Enlace a VOD / Partida Grabada de YouTube <strong style={{ color: "#EF4444" }}>* (OBLIGATORIO - Solo YouTube)</strong>
+                </label>
+                <input
+                  type="text"
+                  value={vodLink}
+                  onChange={(e) => setVodLink(e.target.value)}
+                  placeholder="https://www.youtube.com/watch?v=... o https://youtu.be/..."
+                  className={`${styles.input} ${!vodLink || !isYouTubeUrl(vodLink) ? styles.requiredHighlight : ""}`}
+                />
                 <span className={styles.inputHintAlert}>
-                  📹 Para VOD Review es obligatorio pegar el link de YouTube, Twitch VOD o Google Drive de la partida a analizar.
+                  📹 Únicamente se aceptan enlaces de videos subidos a YouTube.
                 </span>
-              )}
-            </div>
+              </div>
+            )}
 
             {/* Conditional Calendar for Live Coaching */}
             {!isVod ? (
