@@ -70,46 +70,47 @@ A continuación se detalla exactamente cada sección, pantalla y funcionalidad q
 ---
 
 ### B. Perfil Público del Coach (Detalle de Contratación)
-- [ ] **Encabezado del Perfil:**
-  - Banner personalizado, foto, nick, rango actual e insignia de Verificado.
-  - Botón fijo de "Reservar Sesión".
-- [ ] **Biografía y Trayectoria:**
+- [x] **Encabezado del Perfil:**
+  - Banner personalizado, foto, nick, rango actual e insignia simplificada `✅`.
+  - Redes Sociales dinámicas (Twitch, YouTube, Kick, Instagram, Twitter, Discord, TikTok, Facebook) con íconos clickeables.
+  - Bloque CTA con botón de reserva, precio desde Soles, y datos de `🗣️ Idiomas` y `🌐 Servidores`.
+- [x] **Biografía y Trayectoria:**
   - Experiencia competitiva, logros en torneos peruanos/LATAM.
   - Vídeo corto de presentación (embed de YouTube/Twitch).
-  - Idioma y Servidores donde juega.
-- [ ] **Paquetes y Servicios Ofrecidos (Precios en Soles):**
+- [x] **Paquetes y Servicios Ofrecidos (Precios en Soles):**
   - **Opción 1:** VOD Review (Revisión de 1 partida grabada).
-  - **Opción 2:** Live Coaching 1v1 (Coaching en vivo por Discord durante partida).
-  - **Opción 3:** Pack Entrenamiento Intensivo (3 a 5 sesiones con plan de mejora).
-- [ ] **Calendario Interactivo de Agenda:**
-  - Selector de días y bloques de horas disponibles en tiempo real.
-- [ ] **Sección de Reseñas de Estudiantes:**
-  - Comentarios, estrellas y respuesta pública del coach.
+  - **Opción 2:** Live Coaching 1v1 (Coaching en vivo mientras juegas).
+- [x] **Calendario Interactivo de Agenda:**
+  - Selector de días y bloques de horas disponibles en tiempo real (hora de Lima).
+- [x] **Sección de Reseñas & Sistema de Moderación:**
+  - Comentarios, estrellas, rango alcanzado y respuesta pública del coach.
+  - **Filtro de Lenguaje Inapropiado/Ofensivo:** Validación previa al envío para bloquear automáticamente cualquier término ofensivo.
 
 ---
 
 ### C. Flujo de Reserva y Checkout Local (Pagos en Perú)
 - [ ] **Paso 1 - Detalles del Pedido:**
-  - Selección de fecha/hora + Ingreso de Riot ID / Steam ID / Discord del Gamer + Link de VOD (opcional).
+  - Selección de fecha/hora + Ingreso de Riot ID / Steam ID del Gamer + Link de VOD (opcional) + Correo electrónico para notificaciones.
 - [ ] **Paso 2 - Pasarela de Pago:**
-  - **Opción Yape / Plin:** Generación de Código QR o Número registrado + subida/validación de comprobante.
+  - **Opción Yape / Plin:** Generación de Código QR o Número registrado + subida/validación de comprobante de pago en Soles (PEN).
   - **Opción Tarjeta:** Pago en Soles con Débito/Crédito vía Culqi o MercadoPago.
 - [ ] **Paso 3 - Confirmación de Reserva:**
-  - Pantalla con resumen de la cita + Enlace de invitación al canal de Discord de la sesión + Notificación a WhatsApp/Correo.
+  - Pantalla con resumen de la cita + **Acceso/Desbloqueo de Chat Interno en la web con el Coach** + Notificación enviada **únicamente por Correo Electrónico**.
 
 ---
 
 ### D. Panel de Control del Gamer (Estudiante)
 - [ ] Mis Sesiones (Próximas, Completadas, Historial).
-- [ ] Botón de acceso directo a la sala de Discord el día de la cita.
+- [ ] Chat directo en la plataforma con el coach contratado.
 - [ ] Formulario para calificar y dejar reseña al coach.
 - [ ] Historial de comprobantes de pago.
 
 ---
 
 ### E. Panel de Control del Coach (Mentor)
+- [ ] **Apartado de Notificaciones:** Centro de avisos donde se reciben notificaciones en tiempo real de nuevas reservas y mensajes.
 - [ ] **Gestión de Disponibilidad:** Calendario para activar o bloquear días y horas libres.
-- [ ] **Gestión de Citas:** Lista de sesiones pendientes con datos del alumno y Discord.
+- [ ] **Gestión de Citas:** Lista de sesiones pendientes con datos del alumno y chat directo integrado.
 - [ ] **Billetera y Retiros:**
   - Balance acumulado en Soles (S/.).
   - Botón "Solicitar Retiro" a Yape, Plin o cuenta bancaria peruana (BCP, BBVA, Interbank).

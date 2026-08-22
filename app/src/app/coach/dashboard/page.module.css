@@ -1,0 +1,244 @@
+/* ═══ Coach Dashboard Styles ═══ */
+.dashboardPage {
+  padding-top: 100px;
+  padding-bottom: var(--space-3xl);
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.dashboardContainer {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Header */
+.dashHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xl);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.coachProfileInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.coachAvatar { font-size: 2.2rem; }
+
+.coachName {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.coachSub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.walletBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.walletBadge strong {
+  font-size: 1.3rem;
+  color: var(--accent-cyan);
+}
+
+/* Tabs */
+.dashTabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: var(--space-lg);
+}
+
+.dashTab {
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.dashTab:hover { border-color: var(--accent-purple); color: var(--text-primary); }
+
+.dashTab.activeTab {
+  background: var(--accent-purple);
+  border-color: var(--accent-purple);
+  color: white;
+  box-shadow: var(--shadow-neon-purple);
+}
+
+.badgeNotif {
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  background: var(--accent-pink);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Dash Card */
+.dashCard {
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.cardHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.cardSub {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* Notifications List */
+.notificationsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.notifCard {
+  position: relative;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  transition: all var(--transition-fast);
+}
+
+.notifCard.unreadNotif {
+  background: rgba(124, 58, 237, 0.07);
+  border-color: rgba(124, 58, 237, 0.25);
+}
+
+.notifMain {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.notifTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.notifTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.notifTime {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.notifDetail {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.notifMeta {
+  font-size: 0.78rem;
+  color: var(--accent-cyan);
+  margin-top: 4px;
+}
+
+.unreadDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-pink);
+  box-shadow: 0 0 8px var(--accent-pink);
+  margin-left: 10px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* Appointments */
+.appointmentsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.appointmentCard {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.appointTime {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Payout */
+.payoutForm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  background: rgba(124, 58, 237, 0.08);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.payoutBalance {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.9rem;
+}
+
+.payoutAmount {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+}
