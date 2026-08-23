@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import { isValidEmail, validatePassword } from "@/utils/authValidation";
+import TermsModal from "@/components/TermsModal";
 import styles from "./page.module.css";
 
 const GAMES_OPTIONS = [
@@ -22,6 +23,11 @@ export default function GamerRegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [selectedGames, setSelectedGames] = useState(["val", "lol"]);
+
+  // Mandatory Normative Checks
+  const [isOver18, setIsOver18] = useState(false);
+  const [acceptTerms, setAcceptTerms] = useState(false);
+  const [showTermsModal, setShowTermsModal] = useState(false);
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -54,6 +60,17 @@ export default function GamerRegisterPage() {
 
     if (selectedGames.length === 0) {
       setError("⚠️ Selecciona al menos 1 juego de tu interés.");
+      return;
+    }
+
+    // 🔞 Mandatory Checks
+    if (!isOver18) {
+      setError("⚠️ Debes confirmar que tienes 18 años o más según las normativas legales vigentes.");
+      return;
+    }
+
+    if (!acceptTerms) {
+      setError("⚠️ Debes aceptar los Términos y Condiciones y Políticas de Privacidad.");
       return;
     }
 
@@ -152,6 +169,39 @@ export default function GamerRegisterPage() {
                 </div>
               </div>
 
+              {/* 🔞 Mandatory Legal Checks */}
+              <div className={styles.legalChecksGroup}>
+                <label className={styles.checkLabel}>
+                  <input
+                    type="checkbox"
+                    checked={isOver18}
+                    onChange={(e) => setIsOver18(e.target.checked)}
+                  />
+                  <span>
+                    🔞 <strong>Declaro que tengo 18 años de edad o más</strong> y cumplo con el requisito de edad legal mínima para registrarme en la plataforma.
+                  </span>
+                </label>
+
+                <label className={styles.checkLabel}>
+                  <input
+                    type="checkbox"
+                    checked={acceptTerms}
+                    onChange={(e) => setAcceptTerms(e.target.checked)}
+                  />
+                  <span>
+                    He leído y acepto los{" "}
+                    <button
+                      type="button"
+                      className={styles.termsInlineBtn}
+                      onClick={() => setShowTermsModal(true)}
+                    >
+                      Términos y Condiciones de Uso y Políticas de Privacidad
+                    </button>{" "}
+                    de GGCoach Perú.
+                  </span>
+                </label>
+              </div>
+
               <button type="submit" className="btn btn-primary" style={{ width: "100%", marginTop: "10px" }}>
                 🚀 Crear Mi Cuenta Gamer ➔
               </button>
@@ -167,6 +217,12 @@ export default function GamerRegisterPage() {
         </div>
       </div>
       <Footer />
+
+      {/* Terms Modal */}
+      <TermsModal
+        isOpen={showTermsModal}
+        onClose={() => setShowTermsModal(false)}
+      />
     </>
   );
 }

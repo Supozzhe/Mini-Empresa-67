@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { isValidEmail, validatePassword } from "@/utils/authValidation";
+import TermsModal from "@/components/TermsModal";
 import styles from "./CoachAuthModal.module.css";
 
 const GAMES_LIST = [
@@ -32,7 +33,11 @@ export default function CoachAuthModal({ isOpen, onClose, initialTab = "login" }
   const [gamerTag, setGamerTag] = useState("");
   const [rank, setRank] = useState("Radiant");
   const [trackerUrl, setTrackerUrl] = useState("");
+
+  // Mandatory Normative Checks
+  const [isOver18, setIsOver18] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState(false);
+  const [showTermsModal, setShowTermsModal] = useState(false);
 
   // Status & Verification Flow
   const [authError, setAuthError] = useState("");
@@ -96,8 +101,14 @@ export default function CoachAuthModal({ isOpen, onClose, initialTab = "login" }
       return;
     }
 
+    // 🔞 Mandatory Checks
+    if (!isOver18) {
+      setAuthError("⚠️ Debes confirmar que tienes 18 años o más según las normativas legales vigentes.");
+      return;
+    }
+
     if (!acceptTerms) {
-      setAuthError("⚠️ Debes aceptar los Términos de Servicio y Código de Conducta para Coaches de GGCoach.");
+      setAuthError("⚠️ Debes aceptar los Términos y Condiciones y Políticas de Privacidad.");
       return;
     }
 
@@ -343,16 +354,38 @@ export default function CoachAuthModal({ isOpen, onClose, initialTab = "login" }
                   </div>
                 </div>
 
-                <label className={styles.termsLabel}>
-                  <input
-                    type="checkbox"
-                    checked={acceptTerms}
-                    onChange={(e) => setAcceptTerms(e.target.checked)}
-                  />
-                  <span>
-                    Certifico que los datos de DNI y Rango son auténticos. Acepto los <strong>Términos de Servicio para Coaches de GGCoach Perú</strong>.
-                  </span>
-                </label>
+                {/* 🔞 Mandatory Legal Checks */}
+                <div className={styles.legalChecksGroup}>
+                  <label className={styles.checkLabel}>
+                    <input
+                      type="checkbox"
+                      checked={isOver18}
+                      onChange={(e) => setIsOver18(e.target.checked)}
+                    />
+                    <span>
+                      🔞 <strong>Declaro bajo juramento que tengo 18 años de edad o más</strong> y cumplo con las normativas legales para ofrecer servicios como Coach.
+                    </span>
+                  </label>
+
+                  <label className={styles.checkLabel}>
+                    <input
+                      type="checkbox"
+                      checked={acceptTerms}
+                      onChange={(e) => setAcceptTerms(e.target.checked)}
+                    />
+                    <span>
+                      Certifico la autenticidad de mi DNI y Rango. Acepto los{" "}
+                      <button
+                        type="button"
+                        className={styles.termsInlineBtn}
+                        onClick={() => setShowTermsModal(true)}
+                      >
+                        Términos y Condiciones de Servicio y Políticas de Privacidad
+                      </button>{" "}
+                      para Coaches de GGCoach Perú.
+                    </span>
+                  </label>
+                </div>
 
                 <button type="submit" className="btn btn-primary" style={{ width: "100%", marginTop: "10px" }}>
                   📋 Enviar Postulación Formal de Coach ➔
@@ -362,6 +395,12 @@ export default function CoachAuthModal({ isOpen, onClose, initialTab = "login" }
           </>
         )}
       </div>
+
+      {/* Terms Modal */}
+      <TermsModal
+        isOpen={showTermsModal}
+        onClose={() => setShowTermsModal(false)}
+      />
     </div>
   );
 }

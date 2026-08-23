@@ -308,6 +308,48 @@
   gap: 6px;
 }
 
+.legalChecksGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+}
+
+.checkLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.checkLabel input {
+  margin-top: 2px;
+  accent-color: var(--accent-cyan);
+}
+
+.termsInlineBtn {
+  background: transparent;
+  border: none;
+  color: var(--accent-cyan);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.8rem;
+}
+
+.termsInlineBtn:hover {
+  color: var(--text-primary);
+}
+
 .coachNoticeLink, .coachNoticeBtn {
   color: var(--accent-purple);
   font-weight: 700;

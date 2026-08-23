@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { isValidEmail, validatePassword } from "@/utils/authValidation";
+import TermsModal from "@/components/TermsModal";
 import styles from "./AuthModal.module.css";
 
 const GAMES_OPTIONS = [
@@ -27,6 +28,11 @@ export default function AuthModal({ isOpen, onClose, initialTab = "login", onOpe
   const [regEmail, setRegEmail] = useState("");
   const [regPassword, setRegPassword] = useState("");
   const [selectedGames, setSelectedGames] = useState(["val", "lol"]);
+
+  // Mandatory Normative Checks
+  const [isOver18, setIsOver18] = useState(false);
+  const [acceptTerms, setAcceptTerms] = useState(false);
+  const [showTermsModal, setShowTermsModal] = useState(false);
 
   // Status
   const [authError, setAuthError] = useState("");
@@ -79,6 +85,17 @@ export default function AuthModal({ isOpen, onClose, initialTab = "login", onOpe
 
     if (selectedGames.length === 0) {
       setAuthError("⚠️ Selecciona al menos 1 juego de tu interés para adaptar tus coaches recomendados.");
+      return;
+    }
+
+    // 🔞 Mandatory Age & Legal Normative Checks
+    if (!isOver18) {
+      setAuthError("⚠️ Debes confirmar que tienes 18 años o más según las normativas legales vigentes.");
+      return;
+    }
+
+    if (!acceptTerms) {
+      setAuthError("⚠️ Debes aceptar los Términos y Condiciones y Políticas de Privacidad.");
       return;
     }
 
@@ -265,6 +282,39 @@ export default function AuthModal({ isOpen, onClose, initialTab = "login", onOpe
               </div>
             </div>
 
+            {/* 🔞 Mandatory Legal Checks */}
+            <div className={styles.legalChecksGroup}>
+              <label className={styles.checkLabel}>
+                <input
+                  type="checkbox"
+                  checked={isOver18}
+                  onChange={(e) => setIsOver18(e.target.checked)}
+                />
+                <span>
+                  🔞 <strong>Declaro que tengo 18 años de edad o más</strong> y cumplo con el requisito de edad legal mínima para registrarme en la plataforma.
+                </span>
+              </label>
+
+              <label className={styles.checkLabel}>
+                <input
+                  type="checkbox"
+                  checked={acceptTerms}
+                  onChange={(e) => setAcceptTerms(e.target.checked)}
+                />
+                <span>
+                  He leído y acepto los{" "}
+                  <button
+                    type="button"
+                    className={styles.termsInlineBtn}
+                    onClick={() => setShowTermsModal(true)}
+                  >
+                    Términos y Condiciones de Uso y Políticas de Privacidad
+                  </button>{" "}
+                  de GGCoach Perú.
+                </span>
+              </label>
+            </div>
+
             <button type="submit" className="btn btn-primary" style={{ width: "100%", marginTop: "10px" }}>
               🚀 Crear Mi Cuenta Gamer ➔
             </button>
@@ -284,6 +334,12 @@ export default function AuthModal({ isOpen, onClose, initialTab = "login", onOpe
           </button>
         </div>
       </div>
+
+      {/* Terms Modal */}
+      <TermsModal
+        isOpen={showTermsModal}
+        onClose={() => setShowTermsModal(false)}
+      />
     </div>
   );
 }

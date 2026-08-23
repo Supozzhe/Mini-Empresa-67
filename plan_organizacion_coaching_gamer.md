@@ -102,9 +102,11 @@ A continuación se detalla exactamente cada sección, pantalla y funcionalidad q
 
 ---
 
-- [x] **Diferenciación Clara en Navbar (Gamers vs. Coaches):**
-  - **Botones de Gamers:** `Crear Cuenta` y `Iniciar Sesión` destacados para estudiantes.
-  - **Botón de Coaches:** `🏆 Portal Coach` abre el portal exclusivo de postulación y verificación para instructores.
+- [x] **Cumplimiento de Normativas Legales & Límite de Edad (+18 Años):**
+  - **Doble Checkbox Obligatorio en Registros (Gamer y Coach):**
+    1. 🔞 **Mayoría de Edad (+18):** Checkbox obligatorio declarando bajo juramento la mayoría de edad (18 años o más) exigida por normativas de protección al menor y contratación de servicios de mentoría.
+    2. 📜 **Términos, Condiciones & Políticas de Privacidad:** Checkbox con texto hipervinculado subrayado que abre el modal interactivo `TermsModal` y redirige a `/terminos`.
+  - **Validación Estricta:** Bloqueo de creación de cuenta si cualquiera de las dos casillas no está marcada, mostrando alertas informativas específicas.
 - [x] **Portal y Modal de Autenticación Formal de Coach (`CoachAuthModal`, `/coach/login` y `/coach/register`):**
   - **Verificación de Identidad Oficial:** Campo obligatorio de DNI / Pasaporte (Perú/LATAM) y teléfono WhatsApp de contacto para recepción de ingresos Yape/Plin.
   - **Acreditación de Rango y Tracker:** Selección de juego, rango acreditable (ej. *Radiant / Challenger / Immortal*) y enlace oficial de comprobación de rango (Tracker.gg / Riot API Profile).
