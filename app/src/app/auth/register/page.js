@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import { isValidEmail, validatePassword } from "@/utils/authValidation";
 import styles from "./page.module.css";
 
 const GAMES_OPTIONS = [
@@ -35,8 +36,19 @@ export default function GamerRegisterPage() {
     e.preventDefault();
     setError("");
 
-    if (!fullName.trim() || !username.trim() || !email.trim() || !password.trim()) {
+    if (!fullName.trim() || !username.trim() || !email.trim() || !password) {
       setError("⚠️ Por favor completa todos los campos del registro.");
+      return;
+    }
+
+    if (!isValidEmail(email)) {
+      setError("⚠️ Por favor ingresa un correo electrónico válido y sin espacios en blanco.");
+      return;
+    }
+
+    const passValidation = validatePassword(password);
+    if (!passValidation.isValid) {
+      setError(`⚠️ La contraseña no cumple con los requisitos de seguridad:\n• ${passValidation.errors.join("\n• ")}`);
       return;
     }
 
@@ -79,7 +91,7 @@ export default function GamerRegisterPage() {
                   />
                 </div>
                 <div className={styles.inputGroup}>
-                  <label className={styles.label}>GamerTag (Username) *</label>
+                  <label className={styles.label}>Username *</label>
                   <input
                     type="text"
                     className={styles.input}
@@ -110,6 +122,15 @@ export default function GamerRegisterPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Crea una contraseña segura"
                 />
+                <div className={styles.passRulesHint}>
+                  <p>🔒 <strong>Requisitos para una contraseña segura:</strong></p>
+                  <ul>
+                    <li>Mínimo 8 caracteres y sin espacios.</li>
+                    <li>Incluir números (0-9).</li>
+                    <li>Mezcla de mayúsculas (A-Z) y minúsculas (a-z).</li>
+                    <li>Al menos un carácter especial: <code>- * ? ! @ # $ / () {} = . , ; :</code></li>
+                  </ul>
+                </div>
               </div>
 
               <div className={styles.inputGroup}>

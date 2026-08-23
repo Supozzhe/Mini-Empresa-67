@@ -107,9 +107,11 @@ A continuación se detalla exactamente cada sección, pantalla y funcionalidad q
   - **Botón de Coaches:** `🏆 Portal Coach` con estilo distintivo dorado/púrpura para no confundir a los instructores.
 - [x] **Modal & Páginas de Autenticación Gamer (`/auth/login` y `/auth/register`):**
   - Modal emergente interactivo `AuthModal` integrado en la Navbar.
-  - Formulario de Registro con selección de juegos de interés (Valorant, LoL, Dota 2, CS2, Fortnite).
-  - Inicio de sesión con correo/GamerTag, contraseña y login social ficticio (Google / Discord).
-  - Redirección automática al panel privado del estudiante (`/gamer/dashboard`).
+  - Etiqueta de campo cambiada a **`Username *`**.
+  - **Validaciones de Registro Estrictas (`authValidation.js`):**
+    - **Correo Electrónico:** Formato de email válido y sin espacios en blanco.
+    - **Contraseña Segura:** Mínimo 8 caracteres, sin espacios, combinación de mayúsculas/minúsculas, números (0-9) y al menos un carácter especial del conjunto permitidos (`- * ? ! @ # $ / () {} = . , ; :`).
+    - **Checklist Informativo:** Cuadro interactivo con los requisitos de la contraseña visible durante el registro.
 - [x] **Chat Directo:** Acceso al chat interno con el coach contratado desde cada sesión.
 - [x] **Privacidad de Transacciones & Comprobantes:** Registro de comprobantes únicamente visible en el panel privado del usuario logueado.
 - [x] **Muestra de Juegos de Interés & GamerTags Vinculados:** Muestra de juegos seleccionados por el gamer (ej: Valorant, LoL, Dota 2) y sus IDs de juego (Riot ID, Steam ID, Discord) en lugar de montos o dinero invertido.

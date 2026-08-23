@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { isValidEmail, validatePassword } from "@/utils/authValidation";
 import styles from "./AuthModal.module.css";
 
 const GAMES_OPTIONS = [
@@ -58,8 +59,21 @@ export default function AuthModal({ isOpen, onClose, initialTab = "login" }) {
     e.preventDefault();
     setAuthError("");
 
-    if (!regFullName.trim() || !regUsername.trim() || !regEmail.trim() || !regPassword.trim()) {
+    if (!regFullName.trim() || !regUsername.trim() || !regEmail.trim() || !regPassword) {
       setAuthError("⚠️ Por favor completa todos los campos del registro.");
+      return;
+    }
+
+    // Email validation
+    if (!isValidEmail(regEmail)) {
+      setAuthError("⚠️ Por favor ingresa un correo electrónico válido y sin espacios en blanco.");
+      return;
+    }
+
+    // Password validation rules
+    const passValidation = validatePassword(regPassword);
+    if (!passValidation.isValid) {
+      setAuthError(`⚠️ La contraseña no cumple con los requisitos de seguridad:\n• ${passValidation.errors.join("\n• ")}`);
       return;
     }
 
@@ -189,7 +203,7 @@ export default function AuthModal({ isOpen, onClose, initialTab = "login" }) {
                 />
               </div>
               <div className={styles.inputGroup}>
-                <label className={styles.label}>GamerTag (Username) *</label>
+                <label className={styles.label}>Username *</label>
                 <input
                   type="text"
                   className={styles.input}
@@ -220,6 +234,15 @@ export default function AuthModal({ isOpen, onClose, initialTab = "login" }) {
                 onChange={(e) => setRegPassword(e.target.value)}
                 placeholder="Crea tu contraseña segura"
               />
+              <div className={styles.passRulesHint}>
+                <p>🔒 <strong>Requisitos para una contraseña segura:</strong></p>
+                <ul>
+                  <li>Mínimo 8 caracteres y sin espacios.</li>
+                  <li>Incluir números (0-9).</li>
+                  <li>Mezcla de mayúsculas (A-Z) y minúsculas (a-z).</li>
+                  <li>Al menos un carácter especial: <code>- * ? ! @ # $ / () {} = . , ; :</code></li>
+                </ul>
+              </div>
             </div>
 
             {/* Games selection */}
