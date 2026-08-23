@@ -19,6 +19,12 @@ const MOCK_GAMER_PUBLIC = {
     { name: "League of Legends", icon: "⚔️", level: "Secundario (Rango: Gold I)" },
     { name: "Dota 2", icon: "🛡️", level: "Ocasional (Rango: Archon)" },
   ],
+  linkedAccounts: [
+    { platform: "Riot ID (Valorant)", handle: "ProGamer#PE1", icon: "🔴" },
+    { platform: "League of Legends", handle: "ProGamer#LAN", icon: "⚔️" },
+    { platform: "Steam ID (Dota / CS2)", handle: "ProGamer_PE_Steam", icon: "🎮" },
+    { platform: "Discord", handle: "@progamer_pe", icon: "🎧" },
+  ],
   coachesConsulted: [
     { id: "darkphoenix", name: "DarkPhoenix", avatar: "🧑‍💻", game: "Valorant", sessionsCount: 2 },
     { id: "shadowmaster", name: "ShadowMaster", avatar: "🥷", game: "League of Legends", sessionsCount: 1 },
@@ -90,6 +96,23 @@ export default function PublicGamerProfilePage() {
                   <div>
                     <strong className={styles.gameTitle}>{game.name}</strong>
                     <span className={styles.gameLevel}>{game.level}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* ── Linked Game Accounts (GamerTags) ── */}
+          <div className={styles.accountsBannerBox}>
+            <h3 className={styles.sectionSubTitle}>🆔 Cuentas de Juego Vinculadas (GamerTags)</h3>
+            <p className={styles.sectionDesc}>IDs de juego para coordinar las sesiones de coaching:</p>
+            <div className={styles.accountsGrid}>
+              {gamer.linkedAccounts.map((acc) => (
+                <div key={acc.platform} className={styles.accountCardItem}>
+                  <span className={styles.accountIcon}>{acc.icon}</span>
+                  <div>
+                    <span className={styles.accountPlatform}>{acc.platform}</span>
+                    <strong className={styles.accountHandle}>{acc.handle}</strong>
                   </div>
                 </div>
               ))}

@@ -609,6 +609,55 @@
   line-height: 1.5;
 }
 
+/* ── GamerTags Tab ── */
+.gamerTagsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-md);
+}
+
+.gamerTagBox {
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tagIconCol {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.tagIcon {
+  font-size: 1.8rem;
+}
+
+.tagPlatform {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+.tagHandle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.verifiedTagBadge {
+  font-size: 0.75rem;
+  color: var(--accent-green);
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .dashHeader { flex-direction: column; align-items: flex-start; }

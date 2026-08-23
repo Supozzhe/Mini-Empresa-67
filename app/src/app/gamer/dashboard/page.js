@@ -12,6 +12,12 @@ const GAMER_PROFILE = {
   email: "gamer.peru@gmail.com",
   avatar: "🎮",
   interestedGames: ["Valorant", "League of Legends", "Dota 2"],
+  linkedAccounts: [
+    { platform: "Riot ID (Valorant)", handle: "ProGamer#PE1", icon: "🔴" },
+    { platform: "League of Legends", handle: "ProGamer#LAN", icon: "⚔️" },
+    { platform: "Steam ID (Dota / CS2)", handle: "ProGamer_PE_Steam", icon: "🎮" },
+    { platform: "Discord", handle: "@progamer_pe", icon: "🎧" },
+  ],
 };
 
 const SESSIONS_DATA = [
@@ -252,6 +258,12 @@ export default function GamerDashboard() {
               {pendingCount > 0 && <span className={styles.badgeNotif}>{pendingCount}</span>}
             </button>
             <button
+              className={`${styles.dashTab} ${activeTab === "gamertags" ? styles.activeTab : ""}`}
+              onClick={() => setActiveTab("gamertags")}
+            >
+              🆔 Mis GamerTags
+            </button>
+            <button
               className={`${styles.dashTab} ${activeTab === "payments" ? styles.activeTab : ""}`}
               onClick={() => setActiveTab("payments")}
             >
@@ -355,6 +367,35 @@ export default function GamerDashboard() {
                     </div>
                   );
                 })}
+              </div>
+            </div>
+          )}
+
+          {/* ══════════════════════════════════════════ */}
+          {/* ═══ TAB: MIS GAMERTAGS VINCULADOS ═══ */}
+          {/* ══════════════════════════════════════════ */}
+          {activeTab === "gamertags" && (
+            <div className={`glass-card ${styles.dashCard}`}>
+              <div className={styles.cardHeaderRow}>
+                <div>
+                  <h2 className={styles.cardTitle}>🆔 Cuentas de Juego Vinculadas</h2>
+                  <p className={styles.cardSub}>Configura tus Riot IDs, Steam IDs y Discord para usarlos automáticamente en las reservas y mostrarlos en tu perfil público.</p>
+                </div>
+              </div>
+
+              <div className={styles.gamerTagsGrid}>
+                {GAMER_PROFILE.linkedAccounts.map((acc) => (
+                  <div key={acc.platform} className={styles.gamerTagBox}>
+                    <div className={styles.tagIconCol}>
+                      <span className={styles.tagIcon}>{acc.icon}</span>
+                      <div>
+                        <strong className={styles.tagPlatform}>{acc.platform}</strong>
+                        <div className={styles.tagHandle}>{acc.handle}</div>
+                      </div>
+                    </div>
+                    <span className={styles.verifiedTagBadge}>✓ Vinculado</span>
+                  </div>
+                ))}
               </div>
             </div>
           )}

@@ -106,10 +106,11 @@ A continuación se detalla exactamente cada sección, pantalla y funcionalidad q
 - [x] **Mis Sesiones:** Vista con pestañas (Próximas / Pendientes de Confirmación / Completadas).
 - [x] **Chat Directo:** Acceso al chat interno con el coach contratado desde cada sesión.
 - [x] **Privacidad de Transacciones & Comprobantes:** Registro de comprobantes únicamente visible en el panel privado del usuario logueado.
-- [x] **Muestra de Juegos de Interés:** Muestra de juegos seleccionados por el gamer (ej: Valorant, LoL, Dota 2) en lugar de montos o dinero invertido.
+- [x] **Muestra de Juegos de Interés & GamerTags Vinculados:** Muestra de juegos seleccionados por el gamer (ej: Valorant, LoL, Dota 2) y sus IDs de juego (Riot ID, Steam ID, Discord) en lugar de montos o dinero invertido.
 - [x] **Perfil Público del Gamer (`/gamer/[id]`):** Vista accesible para otros usuarios que muestra únicamente:
   - Nombre, GamerTag y fecha de registro.
   - **Juegos de Interés** y rangos/prioridades.
+  - **Cuentas de Juego Vinculadas (GamerTags)**: Riot ID, Steam ID, Discord.
   - **Reseñas Públicas Dejadas** a coaches (con calificación, fecha y comentario).
   - **Mentores Consultados** (sin mostrar precios, comprobantes ni transacciones privadas).
 - [x] **Sistema Híbrido de Validación para Reseñas (B+C):**
