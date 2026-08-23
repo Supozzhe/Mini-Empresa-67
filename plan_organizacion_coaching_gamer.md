@@ -135,13 +135,13 @@ A continuación se detalla exactamente cada sección, pantalla y funcionalidad q
 ---
 
 ### E. Panel de Control del Coach (Mentor)
-- [ ] **Apartado de Notificaciones:** Centro de avisos donde se reciben notificaciones en tiempo real de nuevas reservas y mensajes.
-- [ ] **Gestión de Disponibilidad:** Calendario para activar o bloquear días y horas libres.
-- [ ] **Gestión de Citas:** Lista de sesiones pendientes con datos del alumno y chat directo integrado.
-- [ ] **Billetera y Retiros:**
-  - Balance acumulado en Soles (S/.).
-  - Botón "Solicitar Retiro" a Yape, Plin o cuenta bancaria peruana (BCP, BBVA, Interbank).
-- [ ] **Edición de Perfil:** Subida de prueba de rango para verificación, modificación de precios y redes sociales.
+- [x] **Apartado de Notificaciones:** Centro de avisos donde se reciben notificaciones en tiempo real de nuevas reservas, abonos y mensajes.
+- [x] **Gestión de Disponibilidad:** Calendario semanal para activar o bloquear turnos (mañana, tarde y noche) de atención libre.
+- [x] **Gestión de Citas:** Lista de sesiones pendientes, en curso y finalizadas con datos del alumno (GamerTag, Rango objetivo, notas) y chat directo integrado.
+- [x] **Billetera y Retiros:**
+  - Balance acumulado disponible en Soles (S/. 1,480.00 PEN) y saldo retenido en escrow (S/. 320.00 PEN).
+  - Modal para "Solicitar Retiro" a Yape, Plin o cuenta bancaria peruana (BCP, BBVA, Interbank) con historial de transferencias.
+- [x] **Edición de Perfil:** Subida y actualización de prueba de rango (Tracker.gg / Riot ID) para re-verificación, modificación de tarifa por hora en Soles, biografía pedagógica, agentes/campeones enseñados y redes sociales (Twitch/Discord).
 
 ---
 
