@@ -128,7 +128,7 @@ export default function GamerRegisterPage() {
                     <li>Mínimo 8 caracteres y sin espacios.</li>
                     <li>Incluir números (0-9).</li>
                     <li>Mezcla de mayúsculas (A-Z) y minúsculas (a-z).</li>
-                    <li>Al menos un carácter especial: <code>- * ? ! @ # $ / () {} = . , ; :</code></li>
+                    <li>Al menos un carácter especial: <code>- * ? ! @ # $ % & _ + / () {} = . , ; : ^ ~ &lt; &gt;</code></li>
                   </ul>
                 </div>
               </div>

@@ -109,8 +109,8 @@ A continuación se detalla exactamente cada sección, pantalla y funcionalidad q
   - Modal emergente interactivo `AuthModal` integrado en la Navbar.
   - Etiqueta de campo cambiada a **`Username *`**.
   - **Validaciones de Registro Estrictas (`authValidation.js`):**
-    - **Correo Electrónico:** Formato de email válido y sin espacios en blanco.
-    - **Contraseña Segura:** Mínimo 8 caracteres, sin espacios, combinación de mayúsculas/minúsculas, números (0-9) y al menos un carácter especial del conjunto permitidos (`- * ? ! @ # $ / () {} = . , ; :`).
+    - **Correo Electrónico Real:** Verificación contra la lista de Top-Level Domains (TLDs) reales a nivel mundial y regional (`.com`, `.pe`, `.com.pe`, `.org`, `.net`, `.edu`, `.es`, `.mx`, `.io`, `.app`, etc.). Rechaza dominios inexistentes como `.res`.
+    - **Contraseña Segura:** Mínimo 8 caracteres, sin espacios, combinación de mayúsculas/minúsculas, números (0-9) y soporte universal para cualquier carácter especial (incluyendo `%`, `&`, `_`, `+`, `-`, `*`, `?`, `!`, `@`, `#`, `$`, `/`, `()`, `{}`, `=`, `.`, `,`, `;`, `:`, `^`, `~`, `<`, `>`, etc.).
     - **Checklist Informativo:** Cuadro interactivo con los requisitos de la contraseña visible durante el registro.
 - [x] **Chat Directo:** Acceso al chat interno con el coach contratado desde cada sesión.
 - [x] **Privacidad de Transacciones & Comprobantes:** Registro de comprobantes únicamente visible en el panel privado del usuario logueado.
