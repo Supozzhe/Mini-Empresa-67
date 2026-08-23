@@ -146,6 +146,28 @@
   white-space: nowrap;
 }
 
+.coachBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: #FBBF24;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.coachBtn:hover {
+  background: rgba(251, 191, 36, 0.18);
+  border-color: #FBBF24;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+  transform: translateY(-1px);
+}
+
 /* Mobile toggle */
 .menuToggle {
   display: none;

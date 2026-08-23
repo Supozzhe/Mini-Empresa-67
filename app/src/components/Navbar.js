@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import AuthModal from "@/components/AuthModal";
 import styles from "./Navbar.module.css";
 
 const GAMES = [
@@ -14,85 +15,133 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
+  // Auth modal states
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authModalTab, setAuthModalTab] = useState("login");
+
+  const openAuthModal = (tab) => {
+    setAuthModalTab(tab);
+    setAuthModalOpen(true);
+  };
+
   return (
-    <nav className={styles.navbar} id="navbar">
-      <div className={`container ${styles.navInner}`}>
-        {/* Logo */}
-        <a href="#" className={styles.logo} id="logo">
-          <span className={styles.logoIcon}>🎮</span>
-          <span className={styles.logoText}>
-            GG<span className={styles.logoAccent}>Coach</span>
-          </span>
-          <span className={styles.logoBadge}>PERÚ</span>
-        </a>
-
-        {/* Game Selector Pills */}
-        <div className={styles.gamePills}>
-          {GAMES.map((g) => (
-            <button key={g.name} className={styles.gamePill} title={g.name}>
-              <span>{g.icon}</span>
-              <span className={styles.gamePillLabel}>{g.name}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* Search */}
-        <div className={styles.searchBox}>
-          <span className={styles.searchIcon}>🔍</span>
-          <input
-            type="text"
-            placeholder="Buscar coach, agente o rango..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className={styles.searchInput}
-            id="search-input"
-          />
-        </div>
-
-        {/* Right side */}
-        <div className={styles.navActions}>
-          <div className={styles.payBadge}>
-            <span>💜</span> Yape / Plin
-          </div>
-          <a href="#coaches" className={`btn btn-secondary btn-sm`} id="btn-postular">
-            Ser Coach
+    <>
+      <nav className={styles.navbar} id="navbar">
+        <div className={`container ${styles.navInner}`}>
+          {/* Logo */}
+          <a href="/" className={styles.logo} id="logo">
+            <span className={styles.logoIcon}>🎮</span>
+            <span className={styles.logoText}>
+              GG<span className={styles.logoAccent}>Coach</span>
+            </span>
+            <span className={styles.logoBadge}>PERÚ</span>
           </a>
-          <button className={`btn btn-primary btn-sm`} id="btn-login">
-            Iniciar Sesión
-          </button>
-        </div>
 
-        {/* Mobile toggle */}
-        <button
-          className={styles.menuToggle}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Abrir menú"
-          id="menu-toggle"
-        >
-          <span className={`${styles.hamburger} ${menuOpen ? styles.open : ""}`} />
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      {menuOpen && (
-        <div className={styles.mobileMenu}>
-          <div className={styles.mobileGames}>
+          {/* Game Selector Pills */}
+          <div className={styles.gamePills}>
             {GAMES.map((g) => (
-              <button key={g.name} className={styles.gamePill}>
-                {g.icon} {g.name}
+              <button key={g.name} className={styles.gamePill} title={g.name}>
+                <span>{g.icon}</span>
+                <span className={styles.gamePillLabel}>{g.name}</span>
               </button>
             ))}
           </div>
-          <div className={styles.mobileActions}>
-            <a href="#coaches" className="btn btn-secondary" style={{ width: "100%" }}>
-              Ser Coach
+
+          {/* Search */}
+          <div className={styles.searchBox}>
+            <span className={styles.searchIcon}>🔍</span>
+            <input
+              type="text"
+              placeholder="Buscar coach, agente o rango..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className={styles.searchInput}
+              id="search-input"
+            />
+          </div>
+
+          {/* Right side: Gamer vs Coach differentiated buttons */}
+          <div className={styles.navActions}>
+            <div className={styles.payBadge}>
+              <span>💜</span> Yape / Plin
+            </div>
+
+            {/* Coach Portal Access */}
+            <a href="/coach/dashboard" className={styles.coachBtn} id="btn-coach-portal" title="Portal exclusivo para Coaches">
+              🏆 Portal Coach
             </a>
-            <button className="btn btn-primary" style={{ width: "100%" }}>
+
+            {/* Gamer Auth Actions */}
+            <button
+              className="btn btn-secondary btn-sm"
+              id="btn-login-gamer"
+              onClick={() => openAuthModal("login")}
+            >
               Iniciar Sesión
             </button>
+            <button
+              className="btn btn-primary btn-sm"
+              id="btn-register-gamer"
+              onClick={() => openAuthModal("register")}
+            >
+              Crear Cuenta
+            </button>
           </div>
+
+          {/* Mobile toggle */}
+          <button
+            className={styles.menuToggle}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Abrir menú"
+            id="menu-toggle"
+          >
+            <span className={`${styles.hamburger} ${menuOpen ? styles.open : ""}`} />
+          </button>
         </div>
-      )}
-    </nav>
+
+        {/* Mobile Menu */}
+        {menuOpen && (
+          <div className={styles.mobileMenu}>
+            <div className={styles.mobileGames}>
+              {GAMES.map((g) => (
+                <button key={g.name} className={styles.gamePill}>
+                  {g.icon} {g.name}
+                </button>
+              ))}
+            </div>
+            <div className={styles.mobileActions}>
+              <button
+                className="btn btn-primary"
+                style={{ width: "100%" }}
+                onClick={() => { setMenuOpen(false); openAuthModal("register"); }}
+              >
+                ✨ Crear Cuenta Gamer
+              </button>
+              <button
+                className="btn btn-secondary"
+                style={{ width: "100%" }}
+                onClick={() => { setMenuOpen(false); openAuthModal("login"); }}
+              >
+                🔑 Iniciar Sesión Gamer
+              </button>
+              <a
+                href="/coach/dashboard"
+                className={styles.coachBtn}
+                style={{ width: "100%", textAlign: "center", justifyContent: "center" }}
+              >
+                🏆 Acceso Coaches / Ser Coach
+              </a>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Auth Modal for Gamers */}
+      <AuthModal
+        isOpen={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        initialTab={authModalTab}
+      />
+    </>
   );
 }
