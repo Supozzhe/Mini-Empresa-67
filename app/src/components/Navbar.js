@@ -47,35 +47,48 @@ export default function Navbar() {
             <span className={styles.logoBadge}>PERÚ</span>
           </a>
 
-          {/* Game Selector Pills */}
-          <div className={styles.gamePills}>
-            {GAMES.map((g) => (
-              <button key={g.name} className={styles.gamePill} title={g.name}>
-                <span>{g.icon}</span>
-                <span className={styles.gamePillLabel}>{g.name}</span>
+          {/* Search & Games Dropdown Area */}
+          <div className={styles.searchSection}>
+            {/* Games Hover Dropdown Button */}
+            <div className={styles.gamesDropdownContainer}>
+              <button className={styles.gamesDropdownBtn} type="button">
+                <span>🎮</span>
+                <span className={styles.dropdownTitle}>Juegos</span>
+                <span className={styles.chevron}>▾</span>
               </button>
-            ))}
-          </div>
 
-          {/* Search */}
-          <div className={styles.searchBox}>
-            <span className={styles.searchIcon}>🔍</span>
-            <input
-              type="text"
-              placeholder="Buscar coach, agente o rango..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className={styles.searchInput}
-              id="search-input"
-            />
+              <div className={styles.gamesDropdownMenu}>
+                <div className={styles.dropdownHeader}>Explora por Juego</div>
+                {GAMES.map((g) => (
+                  <button
+                    key={g.name}
+                    className={styles.dropdownItem}
+                    type="button"
+                    onClick={() => setSearchQuery(g.name)}
+                  >
+                    <span className={styles.dropdownIcon}>{g.icon}</span>
+                    <span className={styles.dropdownName}>{g.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Expanded Search Bar */}
+            <div className={styles.searchBox}>
+              <span className={styles.searchIcon}>🔍</span>
+              <input
+                type="text"
+                placeholder="Buscar coach, juego, agente o rango..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className={styles.searchInput}
+                id="search-input"
+              />
+            </div>
           </div>
 
           {/* Right side: Gamer vs Coach differentiated buttons */}
           <div className={styles.navActions}>
-            <div className={styles.payBadge}>
-              <span>💜</span> Yape / Plin
-            </div>
-
             {/* Coach Portal Access - Opens Formal Coach Auth */}
             <button
               className={styles.coachBtn}

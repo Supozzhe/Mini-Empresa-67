@@ -102,11 +102,10 @@ A continuación se detalla exactamente cada sección, pantalla y funcionalidad q
 
 ---
 
-- [x] **Cumplimiento de Normativas Legales & Límite de Edad (+18 Años):**
-  - **Doble Checkbox Obligatorio en Registros (Gamer y Coach):**
-    1. 🔞 **Mayoría de Edad (+18):** Checkbox obligatorio declarando bajo juramento la mayoría de edad (18 años o más) exigida por normativas de protección al menor y contratación de servicios de mentoría.
-    2. 📜 **Términos, Condiciones & Políticas de Privacidad:** Checkbox con texto hipervinculado subrayado que abre el modal interactivo `TermsModal` y redirige a `/terminos`.
-  - **Validación Estricta:** Bloqueo de creación de cuenta si cualquiera de las dos casillas no está marcada, mostrando alertas informativas específicas.
+- [x] **Rediseño del Navbar (Búsqueda Expandida & Menú Desplegable de Juegos):**
+  - **Eliminación del Badge Yape/Plin:** Removido el elemento del header para una interfaz de navegación más limpia y enfocada.
+  - **Barra de Búsqueda Ensanchada:** La caja de búsqueda (`Buscar coach, juego, agente o rango...`) ahora ocupa todo el espacio central del Navbar.
+  - **Menú Desplegable al Pasar el Mouse (`🎮 Juegos ▾`):** Botón adyacente a la lupa que despliega un menú flotante con efecto *glassmorphism* al pasar el cursor, agrupando los 5 juegos principales (`🎯 Valorant`, `⚔️ League of Legends`, `🛡️ Dota 2`, `💥 CS2`, `🏗️ Fortnite`).
 - [x] **Portal y Modal de Autenticación Formal de Coach (`CoachAuthModal`, `/coach/login` y `/coach/register`):**
   - **Autenticación Social (Google & Discord):** Acceso rápido con botones `🌐 Google` y `🎧 Discord` idéntico a la experiencia Gamer.
   - **Completado Obligatorio de Verificación Legal:** Tras iniciar sesión con Google/Discord, el sistema redirige automáticamente al coach al formulario de **Postulación & Verificación Formal**, precargando su nombre/correo del proveedor y exigiendo completitud de **DNI / Pasaporte**, **Teléfono WhatsApp (Yape/Plin)**, **Juego & Rango**, **Enlace Tracker.gg** y los **2 Checkboxes Legales (+18 y Términos)** antes de otorgar acceso.

@@ -53,62 +53,157 @@
   letter-spacing: 0.08em;
 }
 
-/* Game pills */
-.gamePills {
-  display: flex;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.gamePill {
+/* Search & Games Dropdown Section */
+.searchSection {
+  flex: 1;
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
+  gap: 10px;
+  max-width: 620px;
+}
+
+/* Hover Games Dropdown */
+.gamesDropdownContainer {
+  position: relative;
+  display: inline-block;
+}
+
+.gamesDropdownBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid transparent;
-  color: var(--text-secondary);
-  font-size: 0.8rem;
-  font-weight: 500;
-  transition: all var(--transition-fast);
-  cursor: pointer;
-}
-
-.gamePill:hover {
   background: rgba(124, 58, 237, 0.12);
-  border-color: var(--border-glow);
+  border: 1px solid var(--border-glow);
   color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+  white-space: nowrap;
 }
 
-.gamePillLabel {
-  display: none;
+.gamesDropdownBtn:hover {
+  background: rgba(124, 58, 237, 0.25);
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.3);
+  transform: translateY(-1px);
 }
 
-/* Search */
+.dropdownTitle {
+  font-size: 0.85rem;
+}
+
+.chevron {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  transition: transform 0.2s ease;
+}
+
+.gamesDropdownContainer:hover .chevron {
+  transform: rotate(180deg);
+}
+
+/* Hover Dropdown Menu Popup */
+.gamesDropdownMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 1100;
+  width: 230px;
+  background: rgba(15, 18, 28, 0.96);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 20px rgba(124, 58, 237, 0.2);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  /* Hidden by default, visible on hover */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
+
+.gamesDropdownContainer:hover .gamesDropdownMenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdownHeader {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 6px 10px 4px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 4px;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+  font-family: inherit;
+  width: 100%;
+}
+
+.dropdownItem:hover {
+  background: rgba(124, 58, 237, 0.18);
+  color: var(--text-primary);
+  transform: translateX(4px);
+}
+
+.dropdownIcon {
+  font-size: 1.1rem;
+}
+
+.dropdownName {
+  flex: 1;
+}
+
+/* Expanded Search Box */
 .searchBox {
   flex: 1;
-  max-width: 280px;
   position: relative;
 }
 
 .searchIcon {
   position: absolute;
-  left: 12px;
+  left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   pointer-events: none;
 }
 
 .searchInput {
   width: 100%;
-  padding: 8px 12px 8px 36px;
+  padding: 9px 14px 9px 40px;
   border-radius: var(--radius-full);
   border: 1px solid var(--border-subtle);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-primary);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-family: inherit;
   transition: all var(--transition-fast);
   outline: none;
@@ -130,20 +225,6 @@
   align-items: center;
   gap: var(--space-sm);
   flex-shrink: 0;
-}
-
-.payBadge {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px 10px;
-  border-radius: var(--radius-full);
-  background: rgba(124, 58, 237, 0.1);
-  border: 1px solid rgba(124, 58, 237, 0.25);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--accent-purple);
-  white-space: nowrap;
 }
 
 .coachBtn {
