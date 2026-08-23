@@ -282,13 +282,15 @@ export default function CoachAuthModal({ isOpen, onClose, initialTab = "login" }
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Crea una contraseña segura"
                   />
-                  <div className={styles.passRulesHint}>
-                    <p>🔒 <strong>Requisitos de Contraseña para Coaches:</strong></p>
-                    <ul>
-                      <li>Mínimo 8 caracteres sin espacios.</li>
-                      <li>Mezcla de números, mayúsculas, minúsculas y caracteres especiales (ej. %, &, _, +, @, #, $, !).</li>
-                    </ul>
-                  </div>
+                  {password.length > 0 && (
+                    <div className={styles.passRulesHint}>
+                      <p>🔒 <strong>Requisitos de Contraseña para Coaches:</strong></p>
+                      <ul>
+                        <li>Mínimo 8 caracteres sin espacios.</li>
+                        <li>Mezcla de números, mayúsculas, minúsculas y caracteres especiales (ej. %, &, _, +, @, #, $, !).</li>
+                      </ul>
+                    </div>
+                  )}
                 </div>
 
                 <div className={styles.sectionBadge} style={{ marginTop: "10px" }}>

@@ -199,15 +199,15 @@ export default function CoachRegisterPage() {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Crea tu contraseña segura"
                   />
-                  <div className={styles.passRulesHint}>
-                    <p>🔒 <strong>Requisitos para una contraseña segura:</strong></p>
-                    <ul>
-                      <li>Mínimo 8 caracteres y sin espacios.</li>
-                      <li>Incluir números (0-9).</li>
-                      <li>Mezcla de mayúsculas (A-Z) y minúsculas (a-z).</li>
-                      <li>Al menos un carácter especial (ej. %, &, _, +, @, #, $, !).</li>
-                    </ul>
-                  </div>
+                  {password.length > 0 && (
+                    <div className={styles.passRulesHint}>
+                      <p>🔒 <strong>Requisitos de Contraseña para Coaches:</strong></p>
+                      <ul>
+                        <li>Mínimo 8 caracteres sin espacios.</li>
+                        <li>Mezcla de números, mayúsculas, minúsculas y caracteres especiales (ej. %, &, _, +, @, #, $, !).</li>
+                      </ul>
+                    </div>
+                  )}
                 </div>
 
                 <div className={styles.sectionBadge} style={{ marginTop: "10px" }}>

@@ -110,6 +110,7 @@ A continuación se detalla exactamente cada sección, pantalla y funcionalidad q
 - [x] **Portal y Modal de Autenticación Formal de Coach (`CoachAuthModal`, `/coach/login` y `/coach/register`):**
   - **Verificación de Identidad Oficial:** Campo obligatorio de DNI / Pasaporte (Perú/LATAM) y teléfono WhatsApp de contacto para recepción de ingresos Yape/Plin.
   - **Acreditación de Rango y Tracker:** Selección de juego, rango acreditable (ej. *Radiant / Challenger / Immortal*) y enlace oficial de comprobación de rango (Tracker.gg / Riot API Profile).
+  - **Requisitos de Contraseña Dinámicos:** El cuadro informativo `🔒 Requisitos de Contraseña para Coaches` ya **no aparece por defecto**, sino que se despliega dinámicamente únicamente cuando el usuario comienza a escribir su contraseña, manteniendo el formulario limpio.
   - **Flujo de Revisión Formal:** Pantalla de revisión de antecedentes encriptada por el equipo de GGCoach Perú con simulador de aprobación instantánea para acceder al Dashboard (`/coach/dashboard`).
   - **Distintivo en Panel:** Badge de `✓ Identity & Rank Verified` visible en el panel del coach tras la aprobación.
 - [x] **Chat Directo:** Acceso al chat interno con el coach contratado desde cada sesión.
