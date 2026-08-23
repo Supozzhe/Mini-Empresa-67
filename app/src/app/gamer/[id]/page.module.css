@@ -1,0 +1,310 @@
+/* ═══ Public Gamer Profile Styles ═══ */
+.profilePage {
+  padding-top: 100px;
+  padding-bottom: var(--space-3xl);
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.profileContainer {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ── Gamer Header ── */
+.gamerHeaderCard {
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: var(--space-xl);
+}
+
+.gamerHeaderMain {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.gamerAvatar {
+  font-size: 3.5rem;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: rgba(124, 58, 237, 0.1);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gamerInfoCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.gamerName {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.gamerTag {
+  font-size: 1.1rem;
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+
+.countryBadge {
+  font-size: 1.1rem;
+}
+
+.verifiedBadge {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--accent-green);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.gamerBio {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+.metaRow {
+  display: flex;
+  gap: var(--space-lg);
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+/* ── Games Banner ── */
+.gamesBannerBox {
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.sectionSubTitle {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.sectionDesc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.gamesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-md);
+}
+
+.gameCardItem {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: rgba(124, 58, 237, 0.06);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.gameIcon {
+  font-size: 1.8rem;
+}
+
+.gameTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: block;
+}
+
+.gameLevel {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ── Profile Tabs ── */
+.profileTabs {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.tabBtn {
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+}
+
+.tabBtn:hover {
+  border-color: var(--accent-purple);
+  color: var(--text-primary);
+}
+
+.tabBtn.activeTabBtn {
+  background: var(--accent-purple);
+  border-color: var(--accent-purple);
+  color: white;
+  box-shadow: var(--shadow-neon-purple);
+}
+
+/* ── Reviews Section ── */
+.reviewsListSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.publicReviewCard {
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.reviewHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.coachLinkCol {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.coachAvatar { font-size: 1.8rem; }
+
+.reviewForLabel {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+.coachNameLink {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.coachNameLink:hover {
+  text-decoration: underline;
+  color: var(--accent-pink);
+}
+
+.reviewRatingCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.starRating {
+  font-size: 1rem;
+  color: #FBBF24;
+}
+
+.ratingNum {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.reviewDate {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.reviewMetaRow {
+  display: flex;
+  gap: 8px;
+}
+
+.reviewComment {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  font-style: italic;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent-purple);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* ── Coaches Consulted Grid ── */
+.coachesGridSection {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-md);
+}
+
+.coachConsultedCard {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-md);
+}
+
+.consultedAvatar { font-size: 2.5rem; }
+
+.consultedInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.consultedName {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.consultedSessions {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .gamerHeaderMain { flex-direction: column; }
+  .reviewHeader { flex-direction: column; }
+  .reviewRatingCol { align-items: flex-start; }
+}

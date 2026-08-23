@@ -49,9 +49,25 @@
   color: var(--text-muted);
 }
 
-.statsOverview {
+.interestedGamesRow {
   display: flex;
-  gap: var(--space-lg);
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.interestedGamesLabel {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.headerRightCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xs);
 }
 
 .statBox {

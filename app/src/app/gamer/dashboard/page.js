@@ -11,6 +11,7 @@ const GAMER_PROFILE = {
   tag: "#1234",
   email: "gamer.peru@gmail.com",
   avatar: "🎮",
+  interestedGames: ["Valorant", "League of Legends", "Dota 2"],
 };
 
 const SESSIONS_DATA = [
@@ -213,19 +214,31 @@ export default function GamerDashboard() {
             <div className={styles.gamerProfileInfo}>
               <span className={styles.gamerAvatar}>{GAMER_PROFILE.avatar}</span>
               <div>
-                <div className={styles.gamerName}>{GAMER_PROFILE.name}<span className={styles.gamerTag}>{GAMER_PROFILE.tag}</span></div>
+                <div className={styles.gamerName}>
+                  {GAMER_PROFILE.name}<span className={styles.gamerTag}>{GAMER_PROFILE.tag}</span>
+                </div>
                 <div className={styles.gamerSub}>Panel de Estudiante · GGCoach Perú</div>
+                
+                {/* Juegos de Interés */}
+                <div className={styles.interestedGamesRow}>
+                  <span className={styles.interestedGamesLabel}>🎮 Juegos de Interés:</span>
+                  {GAMER_PROFILE.interestedGames.map((game) => (
+                    <span key={game} className="badge badge-game">
+                      {game}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
-            <div className={styles.statsOverview}>
+            
+            <div className={styles.headerRightCol}>
               <div className={styles.statBox}>
                 <span className={styles.statNum}>{sessions.length}</span>
                 <span className={styles.statLabel}>Sesiones</span>
               </div>
-              <div className={styles.statBox}>
-                <span className={styles.statNum}>S/. {sessions.reduce((a, s) => a + s.price, 0)}</span>
-                <span className={styles.statLabel}>Total Invertido</span>
-              </div>
+              <a href="/gamer/1" className="btn btn-secondary btn-sm" style={{ marginTop: "4px" }}>
+                👁️ Perfil Público
+              </a>
             </div>
           </div>
 
