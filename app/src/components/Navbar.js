@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import AuthModal from "@/components/AuthModal";
+import CoachAuthModal from "@/components/CoachAuthModal";
 import styles from "./Navbar.module.css";
 
 const GAMES = [
@@ -15,13 +16,22 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Auth modal states
+  // Gamer Auth modal states
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalTab, setAuthModalTab] = useState("login");
+
+  // Coach Auth modal states
+  const [coachModalOpen, setCoachModalOpen] = useState(false);
+  const [coachModalTab, setCoachModalTab] = useState("login");
 
   const openAuthModal = (tab) => {
     setAuthModalTab(tab);
     setAuthModalOpen(true);
+  };
+
+  const openCoachModal = (tab = "login") => {
+    setCoachModalTab(tab);
+    setCoachModalOpen(true);
   };
 
   return (
@@ -66,10 +76,15 @@ export default function Navbar() {
               <span>💜</span> Yape / Plin
             </div>
 
-            {/* Coach Portal Access */}
-            <a href="/coach/dashboard" className={styles.coachBtn} id="btn-coach-portal" title="Portal exclusivo para Coaches">
+            {/* Coach Portal Access - Opens Formal Coach Auth */}
+            <button
+              className={styles.coachBtn}
+              id="btn-coach-portal"
+              title="Portal de Verificación y Login para Coaches"
+              onClick={() => openCoachModal("login")}
+            >
               🏆 Portal Coach
-            </a>
+            </button>
 
             {/* Gamer Auth Actions */}
             <button
@@ -124,13 +139,13 @@ export default function Navbar() {
               >
                 🔑 Iniciar Sesión Gamer
               </button>
-              <a
-                href="/coach/dashboard"
+              <button
                 className={styles.coachBtn}
                 style={{ width: "100%", textAlign: "center", justifyContent: "center" }}
+                onClick={() => { setMenuOpen(false); openCoachModal("register"); }}
               >
-                🏆 Acceso Coaches / Ser Coach
-              </a>
+                🏆 Acceso Coaches / Postular como Coach
+              </button>
             </div>
           </div>
         )}
@@ -141,6 +156,14 @@ export default function Navbar() {
         isOpen={authModalOpen}
         onClose={() => setAuthModalOpen(false)}
         initialTab={authModalTab}
+        onOpenCoachAuth={() => { setAuthModalOpen(false); openCoachModal("register"); }}
+      />
+
+      {/* Auth Modal for Coaches (Formal Verification) */}
+      <CoachAuthModal
+        isOpen={coachModalOpen}
+        onClose={() => setCoachModalOpen(false)}
+        initialTab={coachModalTab}
       />
     </>
   );

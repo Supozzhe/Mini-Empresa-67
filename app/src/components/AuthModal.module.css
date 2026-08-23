@@ -308,13 +308,18 @@
   gap: 6px;
 }
 
-.coachNoticeLink {
+.coachNoticeLink, .coachNoticeBtn {
   color: var(--accent-purple);
   font-weight: 700;
   text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8rem;
 }
 
-.coachNoticeLink:hover {
+.coachNoticeLink:hover, .coachNoticeBtn:hover {
   text-decoration: underline;
 }
 

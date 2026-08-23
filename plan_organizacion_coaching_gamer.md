@@ -104,14 +104,12 @@ A continuación se detalla exactamente cada sección, pantalla y funcionalidad q
 
 - [x] **Diferenciación Clara en Navbar (Gamers vs. Coaches):**
   - **Botones de Gamers:** `Crear Cuenta` y `Iniciar Sesión` destacados para estudiantes.
-  - **Botón de Coaches:** `🏆 Portal Coach` con estilo distintivo dorado/púrpura para no confundir a los instructores.
-- [x] **Modal & Páginas de Autenticación Gamer (`/auth/login` y `/auth/register`):**
-  - Modal emergente interactivo `AuthModal` integrado en la Navbar.
-  - Etiqueta de campo cambiada a **`Username *`**.
-  - **Validaciones de Registro Estrictas (`authValidation.js`):**
-    - **Correo Electrónico Real:** Verificación contra la lista de Top-Level Domains (TLDs) reales a nivel mundial y regional (`.com`, `.pe`, `.com.pe`, `.org`, `.net`, `.edu`, `.es`, `.mx`, `.io`, `.app`, etc.). Rechaza dominios inexistentes como `.res`.
-    - **Contraseña Segura:** Mínimo 8 caracteres, sin espacios, combinación de mayúsculas/minúsculas, números (0-9) y soporte universal para cualquier carácter especial (incluyendo `%`, `&`, `_`, `+`, `-`, `*`, `?`, `!`, `@`, `#`, `$`, `/`, `()`, `{}`, `=`, `.`, `,`, `;`, `:`, `^`, `~`, `<`, `>`, etc.).
-    - **Checklist Informativo:** Cuadro interactivo con los requisitos de la contraseña visible durante el registro.
+  - **Botón de Coaches:** `🏆 Portal Coach` abre el portal exclusivo de postulación y verificación para instructores.
+- [x] **Portal y Modal de Autenticación Formal de Coach (`CoachAuthModal`, `/coach/login` y `/coach/register`):**
+  - **Verificación de Identidad Oficial:** Campo obligatorio de DNI / Pasaporte (Perú/LATAM) y teléfono WhatsApp de contacto para recepción de ingresos Yape/Plin.
+  - **Acreditación de Rango y Tracker:** Selección de juego, rango acreditable (ej. *Radiant / Challenger / Immortal*) y enlace oficial de comprobación de rango (Tracker.gg / Riot API Profile).
+  - **Flujo de Revisión Formal:** Pantalla de revisión de antecedentes encriptada por el equipo de GGCoach Perú con simulador de aprobación instantánea para acceder al Dashboard (`/coach/dashboard`).
+  - **Distintivo en Panel:** Badge de `✓ Identity & Rank Verified` visible en el panel del coach tras la aprobación.
 - [x] **Chat Directo:** Acceso al chat interno con el coach contratado desde cada sesión.
 - [x] **Privacidad de Transacciones & Comprobantes:** Registro de comprobantes únicamente visible en el panel privado del usuario logueado.
 - [x] **Muestra de Juegos de Interés & GamerTags Vinculados:** Muestra de juegos seleccionados por el gamer (ej: Valorant, LoL, Dota 2) y sus IDs de juego (Riot ID, Steam ID, Discord) en lugar de montos o dinero invertido.

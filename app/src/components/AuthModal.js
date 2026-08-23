@@ -12,7 +12,7 @@ const GAMES_OPTIONS = [
   { id: "fn", name: "Fortnite", icon: "🏗️" },
 ];
 
-export default function AuthModal({ isOpen, onClose, initialTab = "login" }) {
+export default function AuthModal({ isOpen, onClose, initialTab = "login", onOpenCoachAuth }) {
   const router = useRouter();
   const [tab, setTab] = useState(initialTab); // "login" | "register"
 
@@ -273,9 +273,15 @@ export default function AuthModal({ isOpen, onClose, initialTab = "login" }) {
 
         <div className={styles.coachNoticeFooter}>
           <span>🏆 ¿Eres Coach o te gustaría dar sesiones?</span>
-          <a href="/coach/dashboard" className={styles.coachNoticeLink}>
+          <button
+            type="button"
+            className={styles.coachNoticeBtn}
+            onClick={() => {
+              if (onOpenCoachAuth) onOpenCoachAuth();
+            }}
+          >
             Acceso Portal Coach ➔
-          </a>
+          </button>
         </div>
       </div>
     </div>

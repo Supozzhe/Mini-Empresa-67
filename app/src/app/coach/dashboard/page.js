@@ -62,8 +62,21 @@ export default function CoachDashboardPage() {
             <div className={styles.coachProfileInfo}>
               <span className={styles.coachAvatar}>🧑‍💻</span>
               <div>
-                <h1 className={styles.coachName}>Panel del Coach — DarkPhoenix 🇵🇪</h1>
-                <p className={styles.coachSub}>Gestión de citas, billetera y notificaciones en tiempo real</p>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                  <h1 className={styles.coachName}>Panel del Coach — DarkPhoenix 🇵🇪</h1>
+                  <span style={{
+                    padding: "3px 10px",
+                    borderRadius: "12px",
+                    background: "rgba(16, 185, 129, 0.15)",
+                    border: "1px solid rgba(16, 185, 129, 0.35)",
+                    color: "var(--accent-green)",
+                    fontSize: "0.75rem",
+                    fontWeight: "700"
+                  }}>
+                    ✓ Identity & Rank Verified (DNI 72849***)
+                  </span>
+                </div>
+                <p className={styles.coachSub}>Especialidad: Valorant (Radiant) • Gestión de citas, billetera y notificaciones en tiempo real</p>
               </div>
             </div>
             <div className={styles.walletBadge}>
