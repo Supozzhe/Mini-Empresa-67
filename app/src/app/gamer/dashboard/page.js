@@ -8,7 +8,6 @@ import styles from "./page.module.css";
 /* ── Mock Data ── */
 const GAMER_PROFILE = {
   name: "ProGamer_PE",
-  tag: "#1234",
   email: "gamer.peru@gmail.com",
   avatar: "🎮",
   interestedGames: ["Valorant", "League of Legends", "Dota 2"],
@@ -221,7 +220,7 @@ export default function GamerDashboard() {
               <span className={styles.gamerAvatar}>{GAMER_PROFILE.avatar}</span>
               <div>
                 <div className={styles.gamerName}>
-                  {GAMER_PROFILE.name}<span className={styles.gamerTag}>{GAMER_PROFILE.tag}</span>
+                  {GAMER_PROFILE.name}
                 </div>
                 <div className={styles.gamerSub}>Panel de Estudiante · GGCoach Perú</div>
                 

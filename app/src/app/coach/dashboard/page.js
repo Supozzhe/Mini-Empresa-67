@@ -12,7 +12,7 @@ export default function CoachDashboardPage() {
       id: 1,
       type: "booking",
       title: "🎉 ¡Nueva Reserva de Live Coaching 1v1!",
-      detail: "Gamer: ProGamer_PE#1234 (Riot ID)",
+      detail: "Gamer: ProGamer_PE (Riot ID)",
       email: "gamer.peru@gmail.com",
       time: "Hoy — 15:00 hrs (Hora de Lima)",
       amount: "S/. 35.00 PEN (Pagado vía Yape)",
@@ -22,7 +22,7 @@ export default function CoachDashboardPage() {
     {
       id: 2,
       type: "message",
-      title: "💬 Nuevo mensaje de ProGamer_PE#1234",
+      title: "💬 Nuevo mensaje de ProGamer_PE",
       detail: '"Hola coach, ya estoy listo para la sesión de hoy sobre Jett."',
       unread: true,
       timestamp: "Hace 1 minuto",
@@ -144,7 +144,7 @@ export default function CoachDashboardPage() {
                 <div className={styles.appointmentCard}>
                   <div className={styles.appointHeader}>
                     <div>
-                      <strong>ProGamer_PE#1234</strong> (Live Coaching 1v1)
+                      <strong>ProGamer_PE</strong> (Live Coaching 1v1)
                       <div className={styles.appointTime}>📅 Hoy — 15:00 hrs · Duración: 1 hora</div>
                     </div>
                     <span className="badge badge-verified">✅ Pago Confirmado (Yape)</span>

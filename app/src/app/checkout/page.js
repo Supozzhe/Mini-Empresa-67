@@ -26,7 +26,7 @@ function CheckoutContent() {
   const [payMethod, setPayMethod] = useState("yape");
 
   // Form states
-  const [gamerTag, setGamerTag] = useState("ProGamer_PE#1234");
+  const [gamerTag, setGamerTag] = useState("ProGamer_PE");
   const [email, setEmail] = useState("gamer.peru@gmail.com");
   const [vodLink, setVodLink] = useState("");
   const [selectedDay, setSelectedDay] = useState("Lun");

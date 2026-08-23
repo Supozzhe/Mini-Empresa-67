@@ -9,7 +9,6 @@ import styles from "./page.module.css";
 const MOCK_GAMER_PUBLIC = {
   id: "1",
   name: "ProGamer_PE",
-  tag: "#1234",
   avatar: "🎮",
   country: "🇵🇪",
   joinedDate: "Enero 2026",
@@ -71,7 +70,6 @@ export default function PublicGamerProfilePage() {
               <div className={styles.gamerInfoCol}>
                 <div className={styles.nameRow}>
                   <h1 className={styles.gamerName}>{gamer.name}</h1>
-                  <span className={styles.gamerTag}>{gamer.tag}</span>
                   <span className={styles.countryBadge}>{gamer.country}</span>
                   <span className={styles.verifiedBadge}>✅ Gamer Registrado</span>
                 </div>
