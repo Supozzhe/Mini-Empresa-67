@@ -103,10 +103,17 @@ A continuación se detalla exactamente cada sección, pantalla y funcionalidad q
 ---
 
 ### D. Panel de Control del Gamer (Estudiante)
-- [ ] Mis Sesiones (Próximas, Completadas, Historial).
-- [ ] Chat directo en la plataforma con el coach contratado.
-- [ ] Formulario para calificar y dejar reseña al coach.
-- [ ] Historial de comprobantes de pago.
+- [x] **Mis Sesiones:** Vista con pestañas (Próximas / Pendientes de Confirmación / Completadas).
+- [x] **Chat Directo:** Acceso al chat interno con el coach contratado desde cada sesión.
+- [x] **Historial de Comprobantes de Pago:** Registro de cada transacción con monto, método y fecha.
+- [x] **Sistema Híbrido de Validación para Reseñas (B+C):**
+  1. El **Coach marca la sesión como "Completada"** desde su panel.
+  2. Si el coach no marca, el **sistema auto-confirma tras 24h** (Live Coaching) o **72h** (VOD Review) después de la fecha/hora programada.
+  3. Se envía **notificación por correo al Gamer**: *"Tu sesión fue marcada como completada. ¿Deseas dejar una reseña o reportar un problema?"*
+  4. El Gamer tiene dos opciones:
+     - **✅ Confirmar & Reseñar:** Se desbloquea el formulario de reseña (1-5 estrellas + comentario con filtro anti-ofensivo).
+     - **❌ Reportar Problema:** Se escala al Centro de Disputas del Administrador (Sección F).
+  5. Si el gamer no responde en **7 días**, se confirma automáticamente sin reseña.
 
 ---
 

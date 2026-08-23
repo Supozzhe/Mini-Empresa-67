@@ -1,0 +1,609 @@
+/* ═══ Gamer Dashboard Styles ═══ */
+.dashboardPage {
+  padding-top: 100px;
+  padding-bottom: var(--space-3xl);
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.dashboardContainer {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+/* ── Header ── */
+.dashHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xl);
+  padding: var(--space-lg) var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.gamerProfileInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.gamerAvatar { font-size: 2.4rem; }
+
+.gamerName {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.gamerTag {
+  color: var(--accent-cyan);
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.gamerSub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.statsOverview {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.statBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.statNum {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+}
+
+.statLabel {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+/* ── Tabs ── */
+.dashTabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: var(--space-lg);
+}
+
+.dashTab {
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+}
+
+.dashTab:hover { border-color: var(--accent-purple); color: var(--text-primary); }
+
+.dashTab.activeTab {
+  background: var(--accent-purple);
+  border-color: var(--accent-purple);
+  color: white;
+  box-shadow: var(--shadow-neon-purple);
+}
+
+.badgeNotif {
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  background: var(--accent-pink);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* ── Dash Card ── */
+.dashCard {
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.cardHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.cardSub {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* ── Session Filters ── */
+.sessionFilters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+}
+
+.filterBtn:hover { border-color: var(--accent-cyan); color: var(--text-primary); }
+
+.filterBtn.activeFilter {
+  background: rgba(6, 182, 212, 0.15);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+/* ── Sessions List ── */
+.sessionsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.sessionCard {
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: all var(--transition-fast);
+}
+
+.sessionCard:hover {
+  border-color: rgba(124, 58, 237, 0.3);
+}
+
+.sessionTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.sessionCoachInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.sessionCoachAvatar { font-size: 1.8rem; }
+
+.sessionCoachName {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.sessionMeta {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+  align-items: center;
+}
+
+.serviceBadge {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.sessionStatusCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.statusBadge {
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.sessionDate {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Session Actions */
+.sessionActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.pendingNotice {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  font-size: 0.85rem;
+  color: #FBBF24;
+}
+
+.confirmBtnRow {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.reviewedBadge {
+  font-size: 0.82rem;
+  color: var(--accent-green);
+  font-weight: 600;
+}
+
+/* ── Payments Table ── */
+.paymentsTable {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 0.8fr 0.8fr 0.8fr;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 0.8fr 0.8fr 0.8fr;
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-subtle);
+  align-items: center;
+}
+
+.tableRow:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.cellCoach {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cellAmount {
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.cellStatus {
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.paymentTotalRow {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: rgba(124, 58, 237, 0.08);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.paymentTotalRow strong {
+  color: var(--accent-cyan);
+  font-size: 1.1rem;
+}
+
+/* ── Modal Overlay ── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+}
+
+.modalCard {
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.modalHeader h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.closeBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.closeBtn:hover {
+  border-color: var(--accent-pink);
+  color: var(--accent-pink);
+}
+
+/* ── Chat inside modal ── */
+.chatHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.chatCoachInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.95rem;
+}
+
+.chatOnline {
+  font-size: 0.72rem;
+  color: var(--accent-green);
+  font-weight: 600;
+}
+
+.chatMessages {
+  flex: 1;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  overflow-y: auto;
+  max-height: 340px;
+  min-height: 200px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.chatBubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.coachBubble {
+  align-self: flex-start;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-bottom-left-radius: 4px;
+}
+
+.gamerBubble {
+  align-self: flex-end;
+  background: var(--accent-purple);
+  color: white;
+  border-bottom-right-radius: 4px;
+  box-shadow: var(--shadow-neon-purple);
+}
+
+.bubbleTime {
+  font-size: 0.65rem;
+  opacity: 0.6;
+  margin-top: 4px;
+  text-align: right;
+}
+
+.chatErrorBanner {
+  padding: 8px 16px;
+  background: rgba(239, 68, 68, 0.15);
+  border-top: 1px solid rgba(239, 68, 68, 0.3);
+  color: #FCA5A5;
+  font-size: 0.82rem;
+}
+
+.chatInputRow {
+  display: flex;
+  gap: var(--space-sm);
+  padding: 10px var(--space-lg);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.chatInput {
+  flex: 1;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.chatInput:focus { border-color: var(--accent-cyan); }
+
+/* ── Review Form Modal ── */
+.reviewFormModal {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.reviewSessionSummary {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(124, 58, 237, 0.08);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.selectInput, .textareaInput {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.selectInput option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.selectInput:focus, .textareaInput:focus {
+  border-color: var(--accent-cyan);
+}
+
+.errorAlert {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #FCA5A5;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.reviewSuccessBox {
+  padding: var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-md);
+}
+
+.successEmoji {
+  font-size: 3rem;
+  animation: bounceIn 0.5s ease;
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.reviewSuccessBox h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.reviewSuccessBox p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ── Dispute Warning ── */
+.disputeWarning {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  font-size: 0.85rem;
+  color: #FCA5A5;
+  line-height: 1.5;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .dashHeader { flex-direction: column; align-items: flex-start; }
+  .statsOverview { align-self: flex-start; }
+  .sessionTop { flex-direction: column; }
+  .sessionStatusCol { align-items: flex-start; }
+  .tableHeader, .tableRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .confirmBtnRow { flex-direction: column; }
+  .sessionFilters { overflow-x: auto; flex-wrap: nowrap; }
+  .filterBtn { white-space: nowrap; }
+}
