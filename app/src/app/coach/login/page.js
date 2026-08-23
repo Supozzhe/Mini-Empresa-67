@@ -34,6 +34,14 @@ export default function CoachLoginPage() {
     }, 1200);
   };
 
+  const handleSocialAuth = (provider) => {
+    setError("");
+    setSuccess(`🌐 Autenticación inicial con ${provider} exitosa. Para cumplir con la normativa legal de GGCoach Perú, completa tus datos obligatorios de DNI y Rango.`);
+    setTimeout(() => {
+      router.push("/coach/register");
+    }, 1500);
+  };
+
   return (
     <>
       <Navbar />
@@ -75,6 +83,27 @@ export default function CoachLoginPage() {
               <button type="submit" className="btn btn-primary" style={{ width: "100%", marginTop: "10px" }}>
                 🏆 Acceder a Mi Panel Coach ➔
               </button>
+
+              <div className={styles.divider}>
+                <span>o inicia sesión de Coach con</span>
+              </div>
+
+              <div className={styles.socialRow}>
+                <button
+                  type="button"
+                  className={styles.socialBtn}
+                  onClick={() => handleSocialAuth("Google")}
+                >
+                  🌐 Google
+                </button>
+                <button
+                  type="button"
+                  className={styles.socialBtn}
+                  onClick={() => handleSocialAuth("Discord")}
+                >
+                  🎧 Discord
+                </button>
+              </div>
             </form>
 
             <div className={styles.footerRow}>

@@ -43,10 +43,23 @@ export default function CoachAuthModal({ isOpen, onClose, initialTab = "login" }
   const [authError, setAuthError] = useState("");
   const [authSuccess, setAuthSuccess] = useState("");
   const [verificationPending, setVerificationPending] = useState(false);
+  const [isSocialAuth, setIsSocialAuth] = useState(false);
+  const [socialProvider, setSocialProvider] = useState("");
 
   if (!isOpen) return null;
 
   const currentGameObj = GAMES_LIST.find((g) => g.id === selectedGame) || GAMES_LIST[0];
+
+  const handleSocialAuth = (provider) => {
+    setAuthError("");
+    setFullName(provider === "Google" ? "Carlos Mendoza (Google)" : "Carlos Mendoza (Discord)");
+    setEmail(provider === "Google" ? "carlos.coach@gmail.com" : "carlos.coach@discord.com");
+    setPassword("OAuthCoach2026%");
+    setIsSocialAuth(true);
+    setSocialProvider(provider);
+    setTab("register");
+    setAuthSuccess(`🌐 Autenticación inicial con ${provider} exitosa. Para cumplir con la normativa legal de GGCoach Perú, completa los datos obligatorios de verificación de DNI y Rango.`);
+  };
 
   const handleLoginSubmit = (e) => {
     e.preventDefault();
@@ -217,6 +230,27 @@ export default function CoachAuthModal({ isOpen, onClose, initialTab = "login" }
                 <button type="submit" className="btn btn-primary" style={{ width: "100%", marginTop: "10px" }}>
                   🏆 Acceder a Mi Dashboard de Coach ➔
                 </button>
+
+                <div className={styles.divider}>
+                  <span>o inicia sesión de Coach con</span>
+                </div>
+
+                <div className={styles.socialRow}>
+                  <button
+                    type="button"
+                    className={styles.socialBtn}
+                    onClick={() => handleSocialAuth("Google")}
+                  >
+                    🌐 Google
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.socialBtn}
+                    onClick={() => handleSocialAuth("Discord")}
+                  >
+                    🎧 Discord
+                  </button>
+                </div>
               </form>
             )}
 

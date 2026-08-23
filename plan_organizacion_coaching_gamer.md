@@ -108,6 +108,8 @@ A continuación se detalla exactamente cada sección, pantalla y funcionalidad q
     2. 📜 **Términos, Condiciones & Políticas de Privacidad:** Checkbox con texto hipervinculado subrayado que abre el modal interactivo `TermsModal` y redirige a `/terminos`.
   - **Validación Estricta:** Bloqueo de creación de cuenta si cualquiera de las dos casillas no está marcada, mostrando alertas informativas específicas.
 - [x] **Portal y Modal de Autenticación Formal de Coach (`CoachAuthModal`, `/coach/login` y `/coach/register`):**
+  - **Autenticación Social (Google & Discord):** Acceso rápido con botones `🌐 Google` y `🎧 Discord` idéntico a la experiencia Gamer.
+  - **Completado Obligatorio de Verificación Legal:** Tras iniciar sesión con Google/Discord, el sistema redirige automáticamente al coach al formulario de **Postulación & Verificación Formal**, precargando su nombre/correo del proveedor y exigiendo completitud de **DNI / Pasaporte**, **Teléfono WhatsApp (Yape/Plin)**, **Juego & Rango**, **Enlace Tracker.gg** y los **2 Checkboxes Legales (+18 y Términos)** antes de otorgar acceso.
   - **Verificación de Identidad Oficial:** Campo obligatorio de DNI / Pasaporte (Perú/LATAM) y teléfono WhatsApp de contacto para recepción de ingresos Yape/Plin.
   - **Acreditación de Rango y Tracker:** Selección de juego, rango acreditable (ej. *Radiant / Challenger / Immortal*) y enlace oficial de comprobación de rango (Tracker.gg / Riot API Profile).
   - **Requisitos de Contraseña Dinámicos:** El cuadro informativo `🔒 Requisitos de Contraseña para Coaches` ya **no aparece por defecto**, sino que se despliega dinámicamente únicamente cuando el usuario comienza a escribir su contraseña, manteniendo el formulario limpio.
