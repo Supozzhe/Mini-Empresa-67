@@ -146,10 +146,10 @@ A continuación se detalla exactamente cada sección, pantalla y funcionalidad q
 ---
 
 ### F. Panel de Administración (Operado por ti)
-- [ ] Verificación manual/automática de pruebas de rango de nuevos coaches.
-- [ ] Validación de pagos Yape/Plin.
-- [ ] Centro de resolución de disputas (si un coach o alumno no asistió).
-- [ ] Métricas de ingresos por comisiones.
+- [x] **Verificación manual/automática de pruebas de rango de nuevos coaches:** Auditoría de DNI, teléfono Yape y comprobación de rango vía enlaces a Tracker.gg u OP.GG con botones para aprobar u otorgar el badge de verificado.
+- [x] **Validación de pagos Yape/Plin:** Cola de comprobantes recibidos con número de operación, comprobación de voucher y liberación de cita contratada en el depósito en garantía (Escrow).
+- [x] **Centro de resolución de disputas:** Arbitraje de reclamos por inasistencia o fallas de calidad entre Gamer y Coach con opciones de reembolso 100%, pago al coach o acuerdo 50/50.
+- [x] **Métricas de ingresos por comisiones:** Panel de analíticas financieras con volumen total transaccionado (GMV en Soles PEN), ganancias netas por comisiones (15%) y desglose de ingresos por videojuego (*Valorant, LoL, Dota 2, CS2*).
 
 ---
 

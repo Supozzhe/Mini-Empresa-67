@@ -34,11 +34,11 @@ export default function Footer() {
         </div>
 
         <div className={styles.linksCol}>
-          <h4 className={styles.colTitle}>Legal</h4>
-          <a href="#" className={styles.footerLink}>Términos de Servicio</a>
-          <a href="#" className={styles.footerLink}>Política de Privacidad</a>
+          <h4 className={styles.colTitle}>Legal & Admin</h4>
+          <a href="/terminos" className={styles.footerLink}>Términos de Servicio</a>
+          <a href="/terminos" className={styles.footerLink}>Política de Privacidad</a>
           <a href="#" className={styles.footerLink}>Libro de Reclamaciones</a>
-          <a href="#" className={styles.footerLink}>Política de Reembolso</a>
+          <a href="/admin" className={styles.footerLink} style={{ color: "var(--accent-pink)", fontWeight: "700" }}>🔒 Admin Platform</a>
         </div>
 
         <div className={styles.linksCol}>

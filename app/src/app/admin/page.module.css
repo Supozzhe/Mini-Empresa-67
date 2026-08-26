@@ -1,0 +1,403 @@
+/* ═══ Admin Panel Styles ═══ */
+.adminPage {
+  padding-top: 100px;
+  padding-bottom: var(--space-3xl);
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.adminContainer {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* Header */
+.adminHeader {
+  margin-bottom: var(--space-xl);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.15) 0%, rgba(15, 18, 28, 0.9) 100%);
+  border: 1px solid var(--border-glow);
+}
+
+.adminTag {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent-pink);
+  text-transform: uppercase;
+}
+
+.adminTitle {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.adminSub {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Stats Bar */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.statCard {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statCard span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.statCard strong {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+}
+
+.statCard small {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Tabs */
+.adminTabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.adminTab {
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+}
+
+.adminTab:hover {
+  border-color: var(--accent-purple);
+  color: var(--text-primary);
+}
+
+.adminTab.activeTab {
+  background: var(--accent-purple);
+  border-color: var(--accent-purple);
+  color: white;
+  box-shadow: var(--shadow-neon-purple);
+}
+
+/* Card Content */
+.cardContent {
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.cardSub {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* Coaches Audit List */
+.coachesList, .paymentsList, .disputesList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.coachAuditCard {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+}
+
+.coachAuditHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.coachTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.coachName {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.gameBadge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(124, 58, 237, 0.2);
+  color: var(--accent-purple);
+}
+
+.statusBadge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(251, 191, 36, 0.15);
+  color: #FBBF24;
+}
+
+.coachDetailsRow {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.rankDeclaredRow {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  margin-top: 6px;
+}
+
+.trackerLinkRow {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.link {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+}
+
+.auditActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Payment Card */
+.paymentCard {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.paymentInfoBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.paymentHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.paymentId {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--accent-purple);
+}
+
+.methodTag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(124, 58, 237, 0.2);
+  color: white;
+}
+
+.paymentAmount {
+  font-size: 1.1rem;
+  color: var(--accent-green);
+}
+
+.paymentDetailGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.opCode {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  color: #FBBF24;
+}
+
+/* Dispute Card */
+.disputeCard {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.disputeHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.disputeId {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #EF4444;
+}
+
+.disputeTitle {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.disputeAmount {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.disputeDetailsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.disputeReasonBox {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.3);
+  border-left: 3px solid #EF4444;
+  font-size: 0.84rem;
+}
+
+.disputeStatusRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: 4px;
+  font-size: 0.85rem;
+}
+
+.arbitrationBtns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Metrics Tab */
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+}
+
+.metricBox {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gameDistributionList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gameDistRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.88rem;
+}
+
+.gameDistRow span {
+  width: 200px;
+  font-weight: 600;
+}
+
+.barOuter {
+  flex: 1;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.barInner {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.5s ease;
+}
+
+.gameDistRow strong {
+  width: 130px;
+  text-align: right;
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .paymentCard, .coachAuditHeader, .disputeStatusRow { flex-direction: column; align-items: flex-start; }
+  .auditActions { width: 100%; justify-content: flex-start; }
+  .gameDistRow span { width: 130px; }
+}
