@@ -146,11 +146,11 @@ A continuación se detalla exactamente cada sección, pantalla y funcionalidad q
 ---
 
 ### F. Panel de Administración (Operado por ti)
-- [ ] Verificación manual/automática de pruebas de rango de nuevos coaches.
-- [ ] Validación de pagos Yape/Plin.
-- [ ] Centro de resolución de disputas (si un coach o alumno no asistió).
-- [ ] Métricas de ingresos por comisiones.
-Corre mi
+- [x] Verificación manual/automática de pruebas de rango de nuevos coaches.
+- [x] Validación de pagos Yape/Plin.
+- [x] Centro de resolución de disputas (si un coach o alumno no asistió).
+- [x] Métricas de ingresos por comisiones.
+
 ---
 
 ## 3. Análisis de Competencia y Matriz de Diferenciación (Enfoque Perú)
